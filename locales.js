@@ -56,40 +56,23 @@ label('nav a:nth-child(2)','教祖のお言葉|Teachings|Учение|教诲|Ens
 label('nav a:nth-child(3)','教団概要|About|О нас|关于我们|Nosotros|من نحن');
 label('nav a:nth-child(4)','お知らせ|News|Новости|公告|Noticias|الأخبار');
 label('nav a:nth-child(5)','利用規約|Terms|Правила|使用条款|Términos|الشروط');
-label('.enroll','入信する|Join|Вступить|加入|Unirse|انضم');
 aria('.menu','メニュー|Menu|Меню|菜单|Menú|القائمة');
 label('.container>a.primary','ホームへ戻る|Home|На главную|返回首页|Inicio|الرئيسية');
-if (isHome) {
-  const title = tr('C言語の/光/が、/あなたを導く。|The /light/ of C/will guide you.|/Свет/ языка C/укажет путь.|C语言之/光//为你指路。|La /luz/ de C/te guiará.|/نور/ لغة C/يرشدك');
-  const [before,highlight,after,line] = title.split('/');
-  const span = document.createElement('span');
-  span.textContent=highlight;
-  document.querySelector('.hero h1').replaceChildren(before,span,after,document.createElement('br'),line);
-  document.title = 'C言語教 ┃ '+title.replaceAll('/',' ');
-  label('.intro p','神を信ずる貴方を救う宗教団体です。|We bring salvation to those who believe in God.|Мы несём спасение тем, кто верит в Бога.|我们为信仰神的人带来救赎。|Ofrecemos la salvación a quienes creen en Dios.|نحن جماعة دينية تقدم الخلاص لمن يؤمن بالله.');
-  label('.enter','3D空間に入る|Enter 3D|Мир 3D|进入3D空间|Entrar en 3D|عالم ثلاثي الأبعاد');
-  label('.console','コンソール|Console|Консоль|控制台|Consola|وحدة التحكم');
-  label('.hint','ドラッグで回転|Drag to rotate|Вращайте мышью|拖动旋转|Arrastra para girar|اسحب للتدوير');
-  label('.oracle h2','教祖のお言葉|Words from the Founder|Слова основателя|教祖的话|Palabras del fundador|كلمات المؤسس');
-  label('.notice','※ 本サイトはフィクションです。実在の人物・団体とは一切関係ありません。|This site is fictional and unrelated to real people or organizations.|Все персонажи и организации вымышлены.|本站纯属虚构，与真实人物或团体无关。|Este sitio es ficticio y no está relacionado con personas ni entidades reales.|هذا الموقع خيالي ولا يرتبط بأي أشخاص أو مؤسسات حقيقية.');
-  label('.info h2','教団概要|About us|О нас|关于我们|Nosotros|من نحن');
-  label('dt','聖地|Holy land|Святое место|圣地|Lugar sagrado|الأرض المقدسة');
-  label('dd a','ベーリング海 ↗|Bering Sea ↗|Берингово море ↗|白令海 ↗|Mar de Bering ↗|بحر بيرنغ ↗');
-  label('dt:nth-of-type(2)','電話番号|Phone|Телефон|电话|Teléfono|الهاتف');
-  label('dt:nth-of-type(3)','メール|Email|Почта|邮箱|Correo|البريد الإلكتروني');
-  label('summary','持続可能な開発目標（SDGs）への貢献|Sustainable Development Goals|Цели устойчивого развития|可持续发展目标|Objetivos de Desarrollo Sostenible|أهداف التنمية المستدامة');
-  label('details p','私たちC言語教は、持続可能な開発目標（SDGs）を支援しています。|We support the Sustainable Development Goals.|Мы поддерживаем цели устойчивого развития.|我们支持可持续发展目标。|Apoyamos los Objetivos de Desarrollo Sostenible.|نحن ندعم أهداف التنمية المستدامة.');
-  label('.info .btn','お問い合わせ ↗|Contact us ↗|Связаться ↗|联系我们 ↗|Contacto ↗|اتصل بنا ↗');
-  label('.join h2','さあ、あなたも光の一部へ。|Become a part of the light.|Станьте частью света.|成为光的一部分。|Forma parte de la luz.|كن جزءًا من النور.');
-  label('.join a','今すぐ入信する|Join now|Вступить сейчас|现在加入|Únete ahora|انضم الآن');
-  label('.travel','前進|Forward|Вперёд|前进|Avanzar|تقدّم');
-  label('.reset','視点リセット|Reset view|Сброс|重置视角|Restablecer|إعادة ضبط');
-  aria('.close','閉じる|Close|Закрыть|关闭|Cerrar|إغلاق');
-  aria('.prev','前へ|Previous|Назад|上一个|Anterior|السابق');
-  aria('.next','次へ|Next|Далее|下一个|Siguiente|التالي');
-  aria('.seal','ドラッグで回転、タップで色を変更|Drag to rotate, tap to change color|Вращайте или нажмите для смены цвета|拖动旋转，点击换色|Arrastra para girar, toca para cambiar el color|اسحب للتدوير واضغط لتغيير اللون');
-  aria('#space','3D空間|3D world|Мир 3D|3D空间|Mundo 3D|عالم ثلاثي الأبعاد');
-  aria('#terminal','コンソール|Console|Консоль|控制台|Consola|وحدة التحكم');
+label('.contact','お問い合わせ|Contact|Связаться|联系我们|Contacto|اتصل بنا');
+if (isHome && !['ja','en'].includes(locale)) {
+  label('.hero h1','C言語の光が、あなたを導く。|The light of C will guide you.|Свет языка C укажет путь.|C语言之光为你指路。|La luz de C te guiará.|نور لغة C يرشدك.');
+  label('.hero-content p','神を信ずる貴方を救う宗教団体です。|We bring salvation to those who believe in God.|Мы несём спасение тем, кто верит в Бога.|我们为信仰神的人带来救赎。|Ofrecemos la salvación a quienes creen en Dios.|نحن جماعة دينية تقدم الخلاص لمن يؤمن بالله.');
+  label('#about h2','教祖のお言葉|Words from the Founder|Слова основателя|教祖的话|Palabras del fundador|كلمات المؤسس');
+  label('.disclaimer','※ 本サイトはフィクションです。実在の人物・団体とは一切関係ありません。|This site is fictional and unrelated to real people or organizations.|Все персонажи и организации вымышлены.|本站纯属虚构，与真实人物或团体无关。|Este sitio es ficticio y no está relacionado con personas ni entidades reales.|هذا الموقع خيالي ولا يرتبط بأي أشخاص أو مؤسسات حقيقية.');
+  label('#contact h2','教団概要|About us|О нас|关于我们|Nosotros|من نحن');
+  label('.info-item h3','聖地|Holy land|Святое место|圣地|Lugar sagrado|الأرض المقدسة');
+  label('.info-item p','ベーリング海|Bering Sea|Берингово море|白令海|Mar de Bering|بحر بيرنغ');
+  label('.info-item:nth-child(2) h3','電話番号|Phone|Телефон|电话|Teléfono|الهاتف');
+  label('.info-item:nth-child(3) h3','メール|Email|Почта|邮箱|Correo|البريد الإلكتروني');
+  label('#sdgs h2','持続可能な開発目標（SDGs）への貢献|Sustainable Development Goals|Цели устойчивого развития|可持续发展目标|Objetivos de Desarrollo Sostenible|أهداف التنمية المستدامة');
+  label('.sdgs-text','私たちC言語教は、持続可能な開発目標（SDGs）を支援しています。|We support the Sustainable Development Goals.|Мы поддерживаем цели устойчивого развития.|我们支持可持续发展目标。|Apoyamos los Objetivos de Desarrollo Sostenible.|نحن ندعم أهداف التنمية المستدامة.');
+  label('#cta h2','さあ、あなたも光の一部へ。|Become a part of the light.|Станьте частью света.|成为光的一部分。|Forma parte de la luz.|كن جزءًا من النور.');
+  label('#cta a','今すぐ入信する|Join now|Вступить сейчас|现在加入|Únete ahora|انضم الآن');
 }
 
 if (!isHome && locale!=='ja') {

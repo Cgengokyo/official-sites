@@ -6,7 +6,7 @@
 
   <title>C Language Cult ┃ Official</title>
   <meta name="theme-color" content="#030a15">
-  <link rel="icon" href="../emblem.svg">
+  <link rel="icon" href="../favicon.svg">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="manifest" href="../app.webmanifest">
   <link rel="stylesheet" href="../style.css">
@@ -16,7 +16,7 @@
 <body>
 <header>
   <div class="wrap">
-    <a class="brand" href="./"><img src="../emblem.svg" alt="">C言語教</a>
+    <a class="brand" href="./">C言語教</a>
     <nav id="nav">
       <a href="./" aria-current="page">Home</a>
       <a href="#about">Teachings</a>
@@ -26,80 +26,66 @@
 
     </nav>
     <a class="lang" href="../" hreflang="ja"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0m0 0h20M12 2q-9 10 0 20 9-10 0-20"/></svg>JA</a>
-    <a class="enroll" href="../invoice.html">Join <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <a class="contact" href="https://forms.gle/iMDVeavEbXYpAwhn8">お問い合わせ</a>
     <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg></button>
   </div>
 </header>
-<main>
-  <section class="hero" id="home">
-    <div class="art">
-      <button class="seal" aria-label="Drag C to rotate, tap to change color" hidden><canvas></canvas></button>
-    </div>
-    <div class="wrap hero-inner">
-      <div class="intro">
-        <div class="kicker"><i></i> CGENGOKYO OFFICIAL</div>
-        <h1>The <span>light</span> of C<br>will guide you.</h1>
-        <p>We bring salvation to those who believe in God.</p>
-        <div class="actions">
-          <button class="btn primary enter"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7L12 2Zm0 20V12L3 7m9 5 9-5"/></svg>Enter 3D</button>
-          <button class="btn console"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 5 7 7-7 7m9 0h7"/></svg>Console</button>
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-image-container" hidden>
+        <img id="hero-image" src="https://i.imgur.com/VMBLGjR.jpg" alt="C LANGUAGE" referrerpolicy="no-referrer">
+      </div>
+      <div class="hero-content">
+        <h1>The light of C will guide you.</h1>
+        <p>We are a religious group that saves you who believe in God.</p>
+      </div>
+    </section>
+    <section id="about" class="content-section">
+      <h2>Words from the Founder</h2>
+      <div class="message-card">
+        <p class="quote" lang="fr">"Les choses sur cette page sont fictives."</p>
+      </div>
+      <p class="disclaimer">*The contents of this page are entirely fictitious and have no relation to any real person or organization.</p>
+    </section>
+    <section id="sdgs" class="content-section">
+      <h2>Contribution to Sustainable Development Goals (SDGs)</h2>
+      <p class="sdgs-text">We, the C Language Cult, support the Sustainable Development Goals (SDGs).</p>
+      <div class="sdgs-grid">
+        <img loading="lazy" referrerpolicy="no-referrer" src="https://i.imgur.com/Vlo1ltq.png" alt="SDGs 1">
+        <img loading="lazy" referrerpolicy="no-referrer" src="https://i.imgur.com/8uuSe6j.png" alt="SDGs 2">
+        <img loading="lazy" referrerpolicy="no-referrer" src="https://i.imgur.com/NfVnSw3.png" alt="SDGs 3">
+        <img loading="lazy" referrerpolicy="no-referrer" src="https://i.imgur.com/4wC2Gwr.png" alt="SDGs 4">
+      </div>
+    </section>
+    <section id="contact" class="content-section">
+      <h2>Organization Overview & Contact</h2>
+      <div class="contact-info">
+        <div class="info-item">
+          <h3>Holy Land</h3>
+          <p>Bering Sea</p>
+        </div>
+        <div class="info-item">
+          <h3>Phone Number</h3>
+          <p>0120-1145-1810</p>
+        </div>
+        <div class="info-item">
+          <h3>Email</h3>
+          <p>cgengokyo@rambler.ru</p>
         </div>
       </div>
-      <div class="baseline">
-        <a href="#about" class="scroll"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg> SCROLL</a>
-        <button class="hint" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M7 7l-5 5 5 5m10-10 5 5-5 5"/></svg> Drag to rotate</button>
+      <div class="map-container">
+      <div class="map-responsive">
+           <iframe title="Bering Sea" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d8609364.68079497!2d171.01609782763742!3d58.2094991309418!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x56e200063412200f%3A0x69c8e848b19b2e50!2z44OZ44O844Oq44Oz44Kw5rW3!5e0!3m2!1sja!2sjp!4v1755529461559!5m2!1sja!2sjp" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
       </div>
-    </div>
-  </section>
-  <section class="oracle" id="about">
-    <div class="kicker">MESSAGE</div>
-    <h2>Words from the Founder</h2>
-    <div class="reading wrap">
-      <button class="circle prev" aria-label="Previous message"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-      <blockquote aria-live="polite" lang="fr">Les choses sur cette page sont fictives.</blockquote>
-      <button class="circle next" aria-label="Next message"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-    </div>
-    <p class="notice">This site is fictional and unrelated to real people or organizations.</p>
-  </section>
-  <section class="wrap info" id="contact">
-    <div><div class="kicker">ORGANIZATION</div><h2>About us</h2></div>
-    <div>
-      <dl>
-        <dt>Holy land</dt><dd><a href="https://maps.google.com/?q=Bering+Sea">Bering Sea ↗</a></dd>
-        <dt>Phone</dt><dd>0120-1145-1810</dd>
-        <dt>Email</dt><dd>cgengokyo@rambler.ru</dd>
-      </dl>
-      <details><summary>Sustainable Development Goals</summary>
-        <p>We support the Sustainable Development Goals.</p>
-        <div class="goals"><a href="https://i.imgur.com/Vlo1ltq.png"><img loading="lazy" src="https://i.imgur.com/Vlo1ltq.png" alt="SDGs 1 ↗"></a><a href="https://i.imgur.com/8uuSe6j.png"><img loading="lazy" src="https://i.imgur.com/8uuSe6j.png" alt="SDGs 2 ↗"></a><a href="https://i.imgur.com/NfVnSw3.png"><img loading="lazy" src="https://i.imgur.com/NfVnSw3.png" alt="SDGs 3 ↗"></a><a href="https://i.imgur.com/4wC2Gwr.png"><img loading="lazy" src="https://i.imgur.com/4wC2Gwr.png" alt="SDGs 4 ↗"></a></div>
-      </details>
-      <a class="btn" href="https://forms.gle/iMDVeavEbXYpAwhn8">Contact us ↗</a>
-    </div>
-  </section>
-  <section class="join"><h2>Become a part of the light.</h2>
-    <a class="btn primary" href="../invoice.html">Join now <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-  </section>
-</main>
-<dialog id="terminal" aria-label="Console">
-  <div class="bar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 5 7 7-7 7m9 0h7"/></svg> guest@cgengokyo: ~ <button class="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
-  <div class="screen">
-  <pre role="log"></pre>
-  <form><label for="command">guest@cgengokyo:~$</label><input autofocus id="command" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"><button aria-label="Enter"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></form>
-  </div>
-</dialog>
-<dialog id="space" aria-label="3D space">
-  <canvas></canvas>
-  <div class="bar"><span id="scene-name"></span><button class="close" aria-label="Back"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
-  <div class="controls">
-    <p role="status"></p>
-    <div class="actions">
-      <button class="circle prev" aria-label="Previous scene"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-      <button class="btn travel">Move forward</button>
-      <button class="btn reset">Reset view</button>
-      <button class="circle next" aria-label="Next scene"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-    </div>
-  </div>
-</dialog>
-<footer><div class="wrap">© B.C 114514 Cgengokyo Inc. <a href="./">C言語教 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></footer>
+    </section>
+    <section id="cta" class="cta-section">
+      <div class="wrap">
+        <h2>Come, become a part of the light.</h2>
+        <a href="../invoice.html" class="btn btn-primary">Join Now</a>
+      </div>
+    </section>
+  </main>
+<footer>Copyright © B.C 114514 Cgengokyo Inc. All Rights Reserved.</footer>
 </body>
 </html>
