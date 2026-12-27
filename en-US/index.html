@@ -1,725 +1,105 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Religious Corporation - C Language Cult ┃ Official</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="shortcut icon" href="favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <style>
-     :root {
-      --bg-color: #0a0a1a;
-      --primary-color: #00ffff;
-      --secondary-color: #ff00ff;
-      --text-color: #e0e0e0;
-      --card-bg: #1a1a2e;
-      --border-color: #3a3a5e;
-      --font-heading: 'Orbitron', sans-serif;
-      --font-body: 'Noto Sans JP', sans-serif;
-      --header-height: 72px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: var(--font-body);
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      line-height: 1.6;
-      padding-top: var(--header-height);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    h1, h2, h3 {
-      font-family: var(--font-heading);
-      color: var(--primary-color);
-      text-shadow: 0 0 5px var(--primary-color);
-    }
-
-    h2 {
-      font-size: clamp(1.6rem, 3.2vw, 2.5rem);
-      margin-bottom: 1.5rem;
-      text-align: center;
-    }
-
-    p {
-      margin-bottom: 1rem;
-      color: var(--text-color);
-    }
-
-    a {
-      color: var(--secondary-color);
-      text-decoration: none;
-      transition: color .3s;
-    }
-
-    a:hover {
-      color: var(--primary-color);
-    }
-
-    .header {
-      background-color: rgba(10, 10, 26, 0.8);
-      backdrop-filter: blur(10px);
-      padding: 1rem 0;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 100;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .header .container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-size: 28.8px;
-      font-weight: 700;
-      flex: 0 0 auto;
-    }
-
-    .logo a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .nav ul {
-      list-style: none;
-      display: flex;
-    }
-
-    .nav ul li {
-      margin-left: 25px;
-    }
-
-    .nav a {
-      color: var(--text-color);
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 5px;
-      outline: none;
-    }
-
-    .nav a:hover {
-      background-color: var(--primary-color);
-      color: var(--bg-color);
-      text-shadow: none;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-left: auto;
-    }
-
-    .nav-toggle {
-      display: none;
-      width: 44px;
-      height: 44px;
-      border-radius: 8px;
-      background: transparent;
-      border: 1px solid var(--border-color);
-      color: var(--text-color);
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      margin-left: 12px;
-      outline: none;
-      font-size: 1.1rem; 
-    }
-
-    .hero {
-      padding-top: 2rem;
-      padding-bottom: 2rem;
-    }
-
-    .hero-image-container {
-      position: relative;
-      max-width: 1120px;
-      margin: 0 auto;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    #hero-image {
-      display: block;
-      width: 100%;
-      height: auto;
-      transition: opacity 1s ease-in-out;
-      -webkit-user-drag: none;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    .hero-image-container::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(10, 10, 26, 0.7);
-      z-index: 2;
-    }
-
-    .hero-content {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 3;
-      width: 90%;
-      text-align: center;
-    }
-
-    .hero h2 {
-      font-size: 3.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .hero p {
-      font-size: 1.2rem;
-    }
-
-    .content-section {
-      padding: 64px 0;
-    }
-
-    .message-card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-color);
-      padding: 2.5rem;
-      border-radius: 10px;
-      text-align: center;
-      margin: 0 auto 2rem;
-      max-width: 650px;
-      box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
-    }
-
-    .quote {
-      font-size: 1.35rem;
-      font-style: italic;
-      color: var(--primary-color);
-      margin: 0;
-    }
-
-    .disclaimer {
-      font-size: .88rem;
-      opacity: .75;
-      text-align: center;
-    }
-
-    .sdgs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 14px;
-      margin-top: 1.2rem;
-    }
-
-    .sdgs-grid img {
-      width: 100%;
-      border-radius: 10px;
-      border: 2px solid var(--border-color);
-      transition: transform .3s, box-shadow .3s;
-      -webkit-user-drag: none;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    .sdgs-grid img:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 10px 20px rgba(255, 0, 255, 0.18);
-    }
-
-    .sdgs-text {
-      text-align: center;
-    }
-
-    .contact-info {
-      display: flex;
-      justify-content: space-around;
-      text-align: center;
-      margin-bottom: 2rem;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .info-item {
-      background-color: var(--card-bg);
-      padding: 1.6rem;
-      border-radius: 10px;
-      flex: 1;
-      min-width: 200px;
-      border: 1px solid var(--border-color);
-    }
-
-    .info-item h3 {
-      color: var(--secondary-color);
-      margin-bottom: .5rem;
-    }
-
-    .map-container {
-      border-radius: 10px;
-      overflow: hidden;
-      border: 2px solid var(--border-color);
-      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
-    }
-
-    .map-responsive {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-    }
-
-    .map-responsive iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      pointer-events: all;
-    }
-
-    .cta-section {
-      padding: 48px 0;
-      text-align: center;
-      background-color: var(--card-bg);
-      border-top: 1px solid var(--border-color);
-    }
-
-    .cta-section h2 {
-      font-size: clamp(1.2rem, 3vw, 2rem);
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-weight: 700;
-      transition: transform .2s, opacity .2s;
-      font-family: var(--font-heading);
-      outline: none;
-    }
-
-    .btn-primary {
-      background-color: var(--primary-color);
-      color: var(--bg-color);
-      border: 2px solid var(--primary-color);
-      transition: background-color .18s ease, color .18s ease, transform .12s ease;
-      outline: none;
-    }
-
-    .btn-primary:hover {
-      background-color: transparent;
-      color: var(--primary-color);
-      transform: scale(1.05);
-    }
-
-    .btn-primary:active {
-      transform: scale(.98);
-    }
-
-    .footer {
-      background-color: var(--bg-color);
-      text-align: center;
-      padding: 1.6rem 0;
-      border-top: 1px solid var(--border-color);
-      font-size: .88rem;
-    }
-
-    .language-box {
-      display: none;
-    }
-
-    /* PC */
-    @media (min-width: 901px) {
-      .language-box {
-        display: block;
-        position: fixed;
-        bottom: 20px;
-        left: 20px;
-        background-color: var(--card-bg);
-        color: var(--text-color);
-        padding: 24px;
-        border-radius: 12px;
-        border: 1px solid var(--border-color);
-        z-index: 101;
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
-        text-align: center;
-        max-width: 360px;
-      }
-
-      .language-box p {
-        color: var(--primary-color);
-        margin: 0 0 8px 0;
-      }
-
-      .language-box .close-button {
-        position: absolute;
-        top: 6px;
-        right: 6px;
-        background: transparent;
-        border: none;
-        color: var(--text-color);
-        font-size: 1.6rem;
-        cursor: pointer;
-        line-height: 1;
-        padding: 4px;
-        border-radius: 6px;
-        outline: none;
-      }
-
-      .language-box .switch-btn {
-        margin-left: 6px;
-        outline: none;
-      }
-
-      .map-responsive {
-        padding-bottom: 0;
-        height: 450px;
-      }
-      
-      .map-responsive iframe {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-    }
-    }
-
-    /* Mobile */
-    @media (max-width: 900px) {
-      .nav ul {
-        display: none;
-        flex-direction: column;
-        background: rgba(10, 10, 26, 0.96);
-        position: fixed;
-        top: var(--header-height);
-        right: 12px;
-        padding: 12px;
-        border-radius: 10px;
-        border: 1px solid var(--border-color);
-        min-width: 180px;
-      }
-
-      .nav.open ul {
-        display: flex;
-      }
-
-      .nav-toggle {
-        display: flex;
-      }
-
-      .logo {
-        margin-right: 12px;
-        font-size: 1.3rem;
-      }
-
-      .nav-toggle {
-        margin-left: 8px;
-      }
-
-      .hero-image-container {
-        border-radius: 8px;
-      }
-
-      .hero-content {
-        width: 95%;
-      }
-
-      .info-item {
-        min-width: 160px;
-        padding: 1rem;
-      }
-
-      .cta-section {
-        padding: 36px 0;
-      }
-
-      .btn {
-        padding: 12px 18px;
-      }
-    }
-
-    @media (max-width: 420px) {
-      :root {
-        --header-height: 64px;
-      }
-
-      body {
-        padding-top: 64px;
-      }
-
-      .hero h2 {
-        font-size: 1.4rem;
-      }
-
-      #hero-image {
-        object-fit: contain;
-        height: auto;
-        max-height: 60vh;
-      }
-
-      .logo {
-        font-size: 1.3rem;
-      }
-
-      .nav.open ul {
-        right: 8px;
-      }
-
-      .sdgs-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      #sdgs h2 {
-        font-size: 1.5rem;
-        margin-bottom: 1rem;
-        text-align: center;
-      }
-
-      .info-item {
-        min-width: 140px;
-      }
-
-      .btn {
-        width: 100%;
-      }
-    }
-
-    .is-ipad .nav ul {
-      display: flex !important;
-    }
-
-    .is-ipad .nav-toggle {
-      display: none !important;
-    }
-
-    .is-ipad .language-box {
-      display: block !important;
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      max-width: 360px;
-      transform: none;
-      right: auto;
-    }
-
-    .is-ipad #hero-image {
-      object-fit: cover;
-      height: clamp(220px, 40vh, 520px);
-    }
-
-    .no-outline, .nav a, .nav-toggle, .language-box .close-button, .btn, .btn-primary {
-      outline: none;
-    }
-
-    .nav a:focus-visible, .nav-toggle:focus-visible, .language-box .close-button:focus-visible, .btn:focus-visible, .btn-primary:focus-visible {
-      outline: 2px dashed var(--primary-color);
-      outline-offset: 3px;
-    }
-
-    a:focus, button:focus {
-      outline: none;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>C Language Cult ┃ Official</title>
+  <meta name="theme-color" content="#030a15">
+  <link rel="icon" href="../emblem.svg">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../app.webmanifest">
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../locales.js"></script>
+  <script defer src="../index.js"></script>
 </head>
 <body>
-  <header class="header" role="banner">
-    <div class="container">
-      <h1 class="logo"><a href="index.html">C Language Cult</a></h1>
-      <nav class="nav" role="navigation" aria-label="メインナビ">
-        <button class="nav-toggle" aria-expanded="false" aria-label="メニュー">☰</button>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="https://cgengokyo.github.io/official-sites/terms.html">Terms</a></li>
-          <li><a href="aboutus.html">History</a></li>
-          <li><a href="https://forms.gle/iMDVeavEbXYpAwhn8">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-  <main>
-    <section id="home" class="hero">
-      <div class="hero-image-container">
-        <img id="hero-image" src="https://i.imgur.com/VMBLGjR.jpg" alt="Hero Image Slideshow">
-        <div class="hero-content">
-          <h2>The light of C will guide you.</h2>
-          <p>We are a religious group that saves you who believe in God.</p>
-        </div>
-      </div>
-    </section>
-    <section id="about" class="container content-section">
-      <h2>Words from the Founder</h2>
-      <div class="message-card">
-        <p class="quote">"Les choses sur cette page sont fictives."</p>
-      </div>
-      <p class="disclaimer">*The contents of this page are entirely fictitious and have no relation to any real person or organization.</p>
-    </section>
-    <section id="sdgs" class="container content-section">
-      <h2>Contribution to Sustainable Development Goals (SDGs)</h2>
-      <p class="sdgs-text">We, the C Language Cult, support the Sustainable Development Goals (SDGs).</p>
-      <div class="sdgs-grid">
-        <img src="https://i.imgur.com/Vlo1ltq.png" alt="SDGs 1">
-        <img src="https://i.imgur.com/8uuSe6j.png" alt="SDGs 2">
-        <img src="https://i.imgur.com/NfVnSw3.png" alt="SDGs 3">
-        <img src="https://i.imgur.com/4wC2Gwr.png" alt="SDGs 4">
-      </div>
-    </section>
-    <section id="contact" class="container content-section">
-      <h2>Organization Overview & Contact</h2>
-      <div class="contact-info">
-        <div class="info-item">
-          <h3>Holy Land</h3>
-          <p>Bering Sea</p>
-        </div>
-        <div class="info-item">
-          <h3>Phone Number</h3>
-          <p>0120-1145-1810</p>
-        </div>
-        <div class="info-item">
-          <h3>Email</h3>
-          <p>cgengokyo@rambler.ru</p>
-        </div>
-      </div>
-      <div class="map-container">
-      <div class="map-responsive">
-           <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d8609364.68079497!2d171.01609782763742!3d58.2094991309418!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x56e200063412200f%3A0x69c8e848b19b2e50!2z44OZ44O844Oq44Oz44Kw5rW3!5e0!3m2!1sja!2sjp!4v1755529461559!5m2!1sja!2sjp" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>  
-      </div>
-    </section>
-    <section id="cta" class="cta-section">
-      <div class="container">
-        <h2>Come, become a part of the light.</h2>
-        <a href="invoice.html" class="btn btn-primary">Join Now</a>
-      </div>
-    </section>
-  </main>
-  <div class="language-box">
-    <button class="close-button">×</button>
-    <p>こんにちは。もし言語が日本語なら、<br>下のボタンを押してください。</p>
-    <a href="https://cgengokyo.github.io/official-sites/index.html" class="btn btn-primary">日本語に切り替え</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../emblem.svg" alt="">C言語教</a>
+    <nav id="nav">
+      <a href="./" aria-current="page">Home</a>
+      <a href="#about">Teachings</a>
+      <a href="#contact">About</a>
+      <a href="../notification.html">News</a>
+      <a href="../terms.html">Terms</a>
+
+    </nav>
+    <a class="lang" href="../" hreflang="ja"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0m0 0h20M12 2q-9 10 0 20 9-10 0-20"/></svg>JA</a>
+    <a class="enroll" href="../invoice.html">Join <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg></button>
   </div>
-  <footer class="footer">
-    <div class="container">
-      <p>Copyright © B.C 114514 Cgengokyo Inc. All Rights Reserved.</p>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div class="art">
+      <button class="seal" aria-label="Drag C to rotate, tap to change color" hidden><canvas></canvas></button>
     </div>
-  </footer>
-  <script>
-    try {
-      window.addEventListener('touchmove', function() {}, {passive: true});
-      window.addEventListener('wheel', function() {}, {passive: true});
-      window.addEventListener('touchstart', function() {}, {passive: true});
-    } catch (e) {}
-
-    (function detectAndMarkIPad(){
-      var ua = navigator.userAgent || navigator.vendor || window.opera;
-      var isIPadUA = /\b(iPad)\b/.test(ua);
-      var isIOS13iPad = (navigator.platform === 'MacIntel' && navigator.maxTouchPoints && navigator.maxTouchPoints > 1);
-      if (isIPadUA || isIOS13iPad) {
-        document.documentElement.classList.add('is-ipad');
-      }
-    })();
-
-    // alert
-    window.alert("The content of this page is entirely fictitious and is not intended to represent or depict any real person, place, or organization.\nAny resemblance is purely coincidental.\nThe C Language Cult does not support, condone, or encourage any of the actions described on this page (or related materials).");
-
-    // slides
-    const imageElement = document.getElementById("hero-image");
-    const imageArray = [
-      "https://i.imgur.com/VMBLGjR.jpg",
-      "https://i.imgur.com/FSNqyKZ.png",
-      "https://i.imgur.com/yUpZk3W.png",
-      "https://i.imgur.com/XyPN5B3.png",
-      "https://i.imgur.com/ZD02dK2.png",
-      "https://i.imgur.com/Thk1W5g.png"
-    ];
-    let imageIndex = 0;
-    function changeImage(){
-      imageElement.style.opacity = 0;
-      setTimeout(()=>{
-        imageIndex = (imageIndex + 1) % imageArray.length;
-        imageElement.src = imageArray[imageIndex];
-        imageElement.style.opacity = 1;
-      }, 600);
-    }
-    setInterval(changeImage, 5000);
-
-    const nav = document.querySelector('.nav');
-    const toggle = document.querySelector('.nav-toggle');
-    if (toggle) {
-      toggle.addEventListener('click', function(){
-        const isOpen = nav.classList.toggle('open');
-        toggle.setAttribute('aria-expanded', isOpen ? "true" : "false");
-      });
-    }
-
-    const langClose = document.querySelector(".language-box .close-button");
-    if (langClose) {
-      langClose.addEventListener("click", function(){
-        document.querySelector(".language-box").style.display = "none";
-      });
-    }
-
-    document.addEventListener('contextmenu', function(e){
-      var t = e.target;
-      if (!t) return;
-      var tag = (t.tagName || '').toLowerCase();
-      if (tag === 'img' || tag === 'iframe' || t.closest('.hero-image-container')) {
-        e.preventDefault();
-      }
-    });
-
-    document.addEventListener('dragstart', function(e){
-      var t = e.target;
-      if (!t) return;
-      if ((t.tagName || '').toLowerCase() === 'img') {
-        e.preventDefault();
-      }
-    });
-
-    // console
-    console.log("%cWelcome to our F**kin' Site!", "color: #00ffff; font-size: 2rem; font-weight:bold; font-family: 'Orbitron', sans-serif; text-shadow: 0 0 10px #00ffff;");
-    console.log("%cWe are always waiting for you to join. The enrollment fee and annual fee are now $810!", "color: #f0f; font-weight:bold; font-size: 1.2rem;");
-
-    
-    document.addEventListener('click', (e) => {
-      if(window.innerWidth <= 900){
-        if(!e.target.closest('.nav') && !e.target.closest('.nav-toggle')){
-          if(nav.classList.contains('open')){
-            nav.classList.remove('open');
-            toggle.setAttribute('aria-expanded', "false");
-          }
-        }
-      }
-    }, {passive: true});
-  </script>
+    <div class="wrap hero-inner">
+      <div class="intro">
+        <div class="kicker"><i></i> CGENGOKYO OFFICIAL</div>
+        <h1>The <span>light</span> of C<br>will guide you.</h1>
+        <p>We bring salvation to those who believe in God.</p>
+        <div class="actions">
+          <button class="btn primary enter"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7L12 2Zm0 20V12L3 7m9 5 9-5"/></svg>Enter 3D</button>
+          <button class="btn console"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 5 7 7-7 7m9 0h7"/></svg>Console</button>
+        </div>
+      </div>
+      <div class="baseline">
+        <a href="#about" class="scroll"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg> SCROLL</a>
+        <button class="hint" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M7 7l-5 5 5 5m10-10 5 5-5 5"/></svg> Drag to rotate</button>
+      </div>
+    </div>
+  </section>
+  <section class="oracle" id="about">
+    <div class="kicker">MESSAGE</div>
+    <h2>Words from the Founder</h2>
+    <div class="reading wrap">
+      <button class="circle prev" aria-label="Previous message"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <blockquote aria-live="polite" lang="fr">Les choses sur cette page sont fictives.</blockquote>
+      <button class="circle next" aria-label="Next message"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </div>
+    <p class="notice">This site is fictional and unrelated to real people or organizations.</p>
+  </section>
+  <section class="wrap info" id="contact">
+    <div><div class="kicker">ORGANIZATION</div><h2>About us</h2></div>
+    <div>
+      <dl>
+        <dt>Holy land</dt><dd><a href="https://maps.google.com/?q=Bering+Sea">Bering Sea ↗</a></dd>
+        <dt>Phone</dt><dd>0120-1145-1810</dd>
+        <dt>Email</dt><dd>cgengokyo@rambler.ru</dd>
+      </dl>
+      <details><summary>Sustainable Development Goals</summary>
+        <p>We support the Sustainable Development Goals.</p>
+        <div class="goals"><a href="https://i.imgur.com/Vlo1ltq.png"><img loading="lazy" src="https://i.imgur.com/Vlo1ltq.png" alt="SDGs 1 ↗"></a><a href="https://i.imgur.com/8uuSe6j.png"><img loading="lazy" src="https://i.imgur.com/8uuSe6j.png" alt="SDGs 2 ↗"></a><a href="https://i.imgur.com/NfVnSw3.png"><img loading="lazy" src="https://i.imgur.com/NfVnSw3.png" alt="SDGs 3 ↗"></a><a href="https://i.imgur.com/4wC2Gwr.png"><img loading="lazy" src="https://i.imgur.com/4wC2Gwr.png" alt="SDGs 4 ↗"></a></div>
+      </details>
+      <a class="btn" href="https://forms.gle/iMDVeavEbXYpAwhn8">Contact us ↗</a>
+    </div>
+  </section>
+  <section class="join"><h2>Become a part of the light.</h2>
+    <a class="btn primary" href="../invoice.html">Join now <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </section>
+</main>
+<dialog id="terminal" aria-label="Console">
+  <div class="bar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 5 7 7-7 7m9 0h7"/></svg> guest@cgengokyo: ~ <button class="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+  <div class="screen">
+  <pre role="log"></pre>
+  <form><label for="command">guest@cgengokyo:~$</label><input autofocus id="command" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"><button aria-label="Enter"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></form>
+  </div>
+</dialog>
+<dialog id="space" aria-label="3D space">
+  <canvas></canvas>
+  <div class="bar"><span id="scene-name"></span><button class="close" aria-label="Back"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+  <div class="controls">
+    <p role="status"></p>
+    <div class="actions">
+      <button class="circle prev" aria-label="Previous scene"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <button class="btn travel">Move forward</button>
+      <button class="btn reset">Reset view</button>
+      <button class="circle next" aria-label="Next scene"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<footer><div class="wrap">© B.C 114514 Cgengokyo Inc. <a href="./">C言語教 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></footer>
 </body>
 </html>
