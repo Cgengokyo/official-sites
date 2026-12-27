@@ -2,39 +2,67 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>宗教団体 - C言語教 ┃ オフライン</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body{
+        font-family: sans-serif;
+        background:#0a0a1a;
+        color:#e0e0e0;display:flex;
+        align-items:center;justify-content:center;
+        height:100vh;
+        margin:0
+    }
 
-  <title>オフラインです ┃ C言語教</title>
-  <meta name="theme-color" content="#030a15">
-  <link rel="icon" href="favicon.svg">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="manifest" href="app.webmanifest">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="locales.js"></script>
-  <script defer src="index.js"></script>
+    .card{max-width:720px;
+        padding:28px;border-radius:12px;
+        background:#101026;border:1px solid #2b2b4a;
+        text-align:center
+    }
+
+    h1{
+        color:#00ffff;
+        margin-bottom:8px
+    }
+
+    p{
+        opacity:0.9
+    }
+
+    .btn {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-weight: 700;
+    transition: transform .2s, opacity .2s;
+    font-family: 'Orbitron', sans-serif;
+    outline: none;
+    text-decoration: none;
+    }
+
+    .btn-primary {
+    background-color: #00ffff;
+    color: #0a0a1a;
+    border: 2px solid #00ffff; 
+    transition: background-color .18s ease, color .18s ease, transform .12s ease;
+    outline: none;
+    }
+
+    .btn-primary:hover {
+    background-color: transparent;
+    color: #00ffff;
+    transform: scale(1.05);
+    }
+
+    .btn-primary:active {
+    transform: scale(.98);
+    }
+  </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <a class="brand" href="index.html">C言語教</a>
-    <nav id="nav">
-      <a href="index.html">ホーム</a>
-      <a href="index.html#about">教祖のお言葉</a>
-      <a href="index.html#contact">教団概要</a>
-      <a href="notification.html">お知らせ</a>
-      <a href="terms.html">利用規約</a>
-
-    </nav>
-    <a class="lang" href="en-US/" hreflang="en"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0m0 0h20M12 2q-9 10 0 20 9-10 0-20"/></svg>EN</a>
-    <a class="contact" href="https://forms.gle/iMDVeavEbXYpAwhn8">お問い合わせ</a>
-    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="メニュー"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg></button>
+  <div class="card">
+    <h1>オフラインです</h1>
+    <p>ネットワークに接続されていないか、ページを取得できませんでした。<br>トップへは <a href="index.html" class="btn btn-primary" role="button" >こちら</a> から戻れます。</p>
   </div>
-</header>
-<main class="container">
-  <h1>オフラインです</h1>
-  <div>接続を確認し、もう一度お試しください。</div>
-  <a href="./" class="btn primary">ホームへ戻る <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-</main>
-<footer>Copyright © B.C 114514 Cgengokyo Inc. All Rights Reserved.</footer>
 </body>
 </html>
