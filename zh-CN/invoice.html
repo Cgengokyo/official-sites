@@ -1,0 +1,159 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><base href="../"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>注册完成 - C语言教</title><link rel="icon" href="favicon-96x96.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="zh-CN/app.webmanifest"><link rel="stylesheet" href="assets/87b99d90a98f.css"><script defer src="assets/4ab881c8db10.js"></script><style>
+#demo-clock{margin:26px 0 32px;padding:20px 0;border-block:1px solid #293248}
+#timer-label{font-size:14px;color:#e0dceb;letter-spacing:.08em}
+#countdown{font:600 clamp(42px,9vw,76px)/1.28 "Bahnschrift",Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:.035em;color:#ff6686;text-shadow:0 0 22px #fa204245;white-space:nowrap}
+.progress-bar-container{margin-top:12px;height:14px;border-radius:20px;overflow:hidden;background:#242336}
+#progress-bar{height:100%;width:100%;background:linear-gradient(90deg,#ff375e,#f355da);border-radius:inherit}
+@media(prefers-reduced-motion:no-preference){#progress-bar{transition:width .35s linear}}
+@media(max-width:600px){.inner main:has(#demo-clock){margin:18px auto}.inner main:has(#demo-clock) aside{margin:12px 0 20px;font-size:14px;line-height:1.65}.invoice-card h1{font-size:clamp(20px,5.6vw,26px);margin-bottom:12px}.invoice-text{line-height:1.65}#demo-clock{margin:18px 0;padding:14px 0}}
+body{background:radial-gradient(ellipse at 50% 30%,#29091177,transparent 62%),#06060b}
+header{background:#07080ef7}
+#notice{display:flex;align-items:center;justify-content:center;gap:14px;padding:7px 10px;font-size:15px;letter-spacing:.07em;color:#fff;background:#77182a;border-block:1px solid #ce4259}
+#notice:before,#notice:after{content:"";width:42px;height:12px;background:repeating-linear-gradient(-60deg,transparent 0 4px,#ff889680 4px 7px)}
+#notice a{color:white;text-decoration:underline;font-size:13px}
+.inner main:has(#demo-clock){margin:30px auto 56px}
+.inner main:has(#demo-clock) aside{background:transparent;color:#e0cfd3;border-color:#ff4659;margin:18px 0 26px;padding:0 16px;font-size:14px;line-height:1.7}
+.invoice-card h1{font-weight:650;margin-bottom:14px}
+#demo-clock{--hot:#ff384b;position:relative;isolation:isolate;overflow:hidden;margin:26px 0 38px;padding:24px clamp(18px,4vw,42px) 30px;background:radial-gradient(ellipse at 50% 110%,#a0062550,transparent 76%),#13080e;border:1px solid #962432;box-shadow:0 0 52px #ed113313,inset 0 0 34px #fa194315}
+#demo-clock:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(0deg,#fc213109 0 1px,transparent 1px 4px)}
+#demo-clock:after{content:"";pointer-events:none;position:absolute;inset:0;box-shadow:inset 0 0 44px #ff15351e;border-block:2px solid var(--hot);opacity:.42}
+#timer-label{display:flex;align-items:center;justify-content:space-between;color:#ffccd1;letter-spacing:.1em;font-size:14px;font-weight:600}
+#countdown{font:600 clamp(38px,12vw,102px)/1.1 "Bahnschrift",Consolas,monospace;display:flex;align-items:center;justify-content:center;letter-spacing:.02em;color:#ff6876;margin:18px 0;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 0 26px #f00a394d}
+#countdown span{display:inline-block;width:2ch;text-align:center;color:#fff3f4}
+#countdown #seconds{color:#ff4b59;text-shadow:0 0 25px #ff243c87}
+.progress-bar-container{height:14px;background:#380e19;position:relative;overflow:hidden}
+#progress-bar{background:linear-gradient(90deg,#e01847,#ff3b41 75%,#ff9e80);position:relative;overflow:hidden}
+#progress-bar:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-55deg,transparent 0 10px,#37051451 10px 14px)}
+#progress-bar:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 38%,#fff9 50%,transparent 62%);transform:translateX(-100%)}
+#clock-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:#edbac3;letter-spacing:.06em}
+#calm{font:inherit;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding-inline:5px;margin:-7px -4px -10px 0}
+#calm:hover{color:white}
+#demo-clock.done{filter:saturate(.2)}
+@keyframes pulseEdge{0%{opacity:.97}55%,100%{opacity:.27}}
+@keyframes scan{to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:no-preference){
+ #demo-clock:not(.done,.calm):after{animation:pulseEdge 1s ease-out infinite}
+ #demo-clock:not(.done,.calm) #progress-bar:after{animation:scan 1s linear infinite}
+}
+@media(prefers-reduced-motion:reduce){#calm{display:none}}
+@media(max-width:600px){
+ #notice{font-size:13px;gap:7px;letter-spacing:0}
+ #notice:before,#notice:after{width:16px}
+ .inner main:has(#demo-clock){margin-top:14px}
+ .inner main:has(#demo-clock) aside{padding:0 10px;line-height:1.55;margin:14px 0 22px;font-size:13px}
+ #demo-clock{padding:14px 16px 17px;margin:18px 0 22px}
+ #timer-label{font-size:13px}
+ #countdown{font-size:13vw;margin:12px 0 16px}
+ .invoice-card h1{letter-spacing:0}
+ .progress-bar-container{height:11px}
+}
+#demo-clock.calm #progress-bar,#demo-clock.done #progress-bar{transition:none}
+
+#demo-clock.calm{border-color:#383243;box-shadow:none;background:#0e0e19}
+#demo-clock.calm:after,#demo-clock.calm:before,#demo-clock.calm #progress-bar:before,#demo-clock.calm #progress-bar:after{display:none}
+#demo-clock.calm #progress-bar{background:linear-gradient(90deg,#ff375e,#f355da);border-radius:20px;transition:none}
+#demo-clock.calm .progress-bar-container{border-radius:20px;background:#242336}
+#demo-clock.calm #countdown,#demo-clock.calm #countdown span,#demo-clock.calm #countdown #seconds{color:#ff6686;text-shadow:0 0 22px #fa204245}
+#demo-clock.calm.done{filter:none}
+@media(prefers-reduced-motion:reduce){
+#demo-clock{border-color:#383243;box-shadow:none;background:#0e0e19}
+#demo-clock:after,#demo-clock:before,#progress-bar:before,#progress-bar:after{display:none}
+#progress-bar{background:linear-gradient(90deg,#ff375e,#f355da);border-radius:20px;transition:none}
+.progress-bar-container{border-radius:20px;background:#242336}
+#countdown,#countdown span,#countdown #seconds{color:#ff6686;text-shadow:0 0 22px #fa204245}
+#demo-clock.done{filter:none}
+}</style><script defer src="assets/1ec762cd5e79.js"></script><link rel="stylesheet" href="assets/ddd5bab4d4dc.css"><link rel="alternate" hreflang="ja" href="https://cgengokyo.github.io/official-sites/invoice.html"><link rel="alternate" hreflang="en" href="https://cgengokyo.github.io/official-sites/en-US/invoice.html"><link rel="alternate" hreflang="zh-CN" href="https://cgengokyo.github.io/official-sites/zh-CN/invoice.html"><link rel="alternate" hreflang="es" href="https://cgengokyo.github.io/official-sites/es/invoice.html"><link rel="alternate" hreflang="ar" href="https://cgengokyo.github.io/official-sites/ar/invoice.html"><link rel="canonical" href="https://cgengokyo.github.io/official-sites/zh-CN/invoice.html"></head>
+<body><header><div class="wrap bar"><a class="brand" href="zh-CN/index.html"><img src="favicon-96x96.png" alt="">C语言教</a><nav id="nav"><a href="zh-CN/index.html" >首页</a><a href="zh-CN/aboutus.html" >历史</a><a href="zh-CN/notification.html" >公告</a><a href="zh-CN/terms.html" >使用条款</a><a href="zh-CN/shop.html">商店</a><a href="zh-CN/inquiry.html" >联系我们</a></nav><div class="lang lang-picker"><details class="locale-menu"><summary aria-label="语言: 简体中文"><svg class="locale-globe" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 12h18"/></svg><bdi class="locale-current" dir="auto">简体中文</bdi><svg class="locale-chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 6 4 4 4-4"/></svg></summary><div class="locale-options"><a href="invoice.html" lang="ja" hreflang="ja"><bdi class="locale-name" dir="auto">日本語</bdi><span class="locale-mark" aria-hidden="true">✓</span></a><a href="en-US/invoice.html" lang="en" hreflang="en"><bdi class="locale-name" dir="auto">English</bdi><span class="locale-mark" aria-hidden="true">✓</span></a><a href="zh-CN/invoice.html" lang="zh-CN" hreflang="zh-CN" aria-current="true"><bdi class="locale-name" dir="auto">简体中文</bdi><span class="locale-mark" aria-hidden="true">✓</span></a><a href="es/invoice.html" lang="es" hreflang="es"><bdi class="locale-name" dir="auto">Español</bdi><span class="locale-mark" aria-hidden="true">✓</span></a><a href="ar/invoice.html" lang="ar" hreflang="ar"><bdi class="locale-name" dir="auto">العربية</bdi><span class="locale-mark" aria-hidden="true">✓</span></a></div></details></div><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="菜单">☰</button></div><div id="notice"><strong>虚构账单演示 / 无需付款</strong><a href="zh-CN/index.html">退出演示</a></div></header>
+<div class="wrap inner"><main><aside>本页面内容完全虚构，无需实际付款。本网站为预防一键式账单诈骗而设的演示。C语言教绝不支持、纵容或鼓励本页面（或相关材料）中所描述的任何行为。</aside>
+    <div class="invoice-card">
+      <h1>您的注册已成功完成。</h1>
+      <p class="invoice-text" aria-live="polite">
+        <span class="line line1">请在24小时内向指定账户汇入以下款项：</span>
+        <span class="line line2">
+          <span class="highlight">114,514日元</span>。</span>
+        <span class="line line3">若无法确认您的付款，</span>
+        <span class="line line4">
+          我们可能会采取<span class="highlight">法律措施</span>。</span>
+      </p>
+      <section id="demo-clock" aria-labelledby="timer-label" hidden>
+  <div id="timer-label">剩余时间</div>
+  <div id="countdown" role="timer" aria-labelledby="timer-label"><span id="hours">24</span>:<span id="minutes">00</span>:<span id="seconds">00</span></div>
+  <div class="progress-bar-container"><div id="progress-bar" role="progressbar" aria-labelledby="timer-label" aria-valuemin="0" aria-valuemax="86400" aria-valuenow="86400"></div></div>
+<div id="clock-foot"><span id="status">虚构账单演示 · 无需付款</span><button id="calm" type="button">停止动画</button></div></section>
+<script>
+(()=>{
+ const total=86400, end=Date.now()+total*1000
+ const section=document.getElementById('demo-clock'), bar=document.getElementById('progress-bar')
+ const parts=['hours','minutes','seconds'].map(id=>document.getElementById(id))
+ const calm=document.getElementById('calm')
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let previous, effect
+ calm.onclick=()=>{
+  const off=section.classList.toggle('calm')
+  calm.textContent=off?'恢复动画':'停止动画'
+  effect?.cancel()
+ }
+ let tick
+ function render(){
+  clearTimeout(tick)
+  const ms=Math.max(0,Math.min(total*1000,end-Date.now()))
+  const left=Math.ceil(ms/1000)
+  const values=[Math.floor(left/3600),Math.floor(left/60)%60,left%60]
+  parts.forEach((part,i)=>part.textContent=String(values[i]).padStart(2,'0'))
+  if(previous!==undefined&&previous!==left&&left>0&&!document.hidden&&!reduced.matches&&!section.classList.contains('calm')){
+   effect?.cancel()
+   effect=parts[2].animate([{transform:'translateY(-.055em) scale(1.055)',color:'#ffced0'},{transform:'none',color:'#ff4b59'}],{duration:310,easing:'ease-out'})
+  }
+  previous=left
+  if(!left){
+   section.classList.add('done')
+   document.getElementById('status').textContent='演示结束 · 无需付款'
+   calm.hidden=true
+  }
+  bar.style.width=(100*left/total)+'%'
+  bar.setAttribute('aria-valuenow',left)
+  bar.setAttribute('aria-valuetext',values[0]+'小时'+values[1]+'分钟'+values[2]+'秒')
+  section.hidden=false
+  if(left>0&&!document.hidden)tick=setTimeout(render,ms-(left-1)*1000)
+ }
+ document.addEventListener('visibilitychange',render)
+ window.addEventListener('pageshow',render)
+ render()
+})()
+</script>
+<div class="bank-info">
+        <h2>银行账户信息</h2>
+        <div class="info-row">
+          <span class="label">银行名称
+            <br>
+            <small>(银行代码)</small>
+          </span>
+          <span class="value">极道银行
+            <span class="code">(5910)</span>
+          </span>
+        </div>
+        <div class="info-row">
+          <span class="label">账户类型</span>
+          <span class="value">普通存款</span>
+        </div>
+        <div class="info-row">
+          <span class="label">支行名称
+            <br>
+            <small>(支行代码)</small>
+          </span>
+          <span class="value">八草支行
+            <span class="code">(893)</span>
+          </span>
+        </div>
+        <div class="info-row">
+          <span class="label">账户号码</span>
+          <span class="value">5910893</span>
+        </div>
+      </div>
+      <p class="contact-link">如有任何疑问，请<a href="zh-CN/inquiry.html" class="btn btn-primary" role="button">联系我们</a>。</p>
+        <p style="color: #fff; font-size: 0.85rem; margin-top: 8px;">
+  ※本页面内容完全虚构，旨在预防一键式账单诈骗。无需进行任何实际付款。
+</p>
+    </div>
+  </main><footer><div><a href="zh-CN/index.html">首页</a><a href="zh-CN/shop.html">商店</a><a href="zh-CN/terms.html">使用条款</a></div>Copyright © B.C 114514 Cgengokyo Inc. All Rights Reserved.</footer></div></body></html>

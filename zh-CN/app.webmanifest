@@ -1,0 +1,25 @@
+{
+  "name": "C语言教官方网站",
+  "short_name": "C语言教",
+  "description": "C语言教官方网站",
+  "start_url": "/official-sites/zh-CN/index.html",
+  "display": "standalone",
+  "background_color": "#0a0a1a",
+  "theme_color": "#00ffff",
+  "icons": [
+    {
+      "src": "../web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "id": "/official-sites/index.html",
+  "scope": "/official-sites/"
+}
