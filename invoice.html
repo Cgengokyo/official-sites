@@ -1,514 +1,71 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ご登録完了 - C言語教</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="shortcut icon" href="favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-  <style>
-  :root {
-      --bg-color: #0a0a1a;
-      --primary-color: #00ffff;
-      --secondary-color: #ff00ff;
-      --text-color: #e0e0e0;
-      --card-bg: #1a1a2e;
-      --border-color: #3a3a5e;
-      --danger-color: #ff4d4d;
-      --font-heading: 'Orbitron', sans-serif;
-      --font-body: 'Noto Sans JP', sans-serif;
-      --header-height: 72px;
-    }
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><base href="./"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ご登録完了 - C言語教</title><link rel="icon" href="favicon-96x96.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="app.webmanifest"><link rel="stylesheet" href="assets/87b99d90a98f.css"><script defer src="assets/1dcd13640223.js"></script><style>
+#demo-clock{margin:26px 0 32px;padding:20px 0;border-block:1px solid #293248}
+#timer-label{font-size:14px;color:#e0dceb;letter-spacing:.08em}
+#countdown{font:600 clamp(42px,9vw,76px)/1.28 "Bahnschrift",Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:.035em;color:#ff6686;text-shadow:0 0 22px #fa204245;white-space:nowrap}
+.progress-bar-container{margin-top:12px;height:14px;border-radius:20px;overflow:hidden;background:#242336}
+#progress-bar{height:100%;width:100%;background:linear-gradient(90deg,#ff375e,#f355da);border-radius:inherit}
+@media(prefers-reduced-motion:no-preference){#progress-bar{transition:width .35s linear}}
+@media(max-width:600px){.inner main:has(#demo-clock){margin:18px auto}.inner main:has(#demo-clock) aside{margin:12px 0 20px;font-size:14px;line-height:1.65}.invoice-card h1{font-size:clamp(20px,5.6vw,26px);margin-bottom:12px}.invoice-text{line-height:1.65}#demo-clock{margin:18px 0;padding:14px 0}}
+body{background:radial-gradient(ellipse at 50% 30%,#29091177,transparent 62%),#06060b}
+header{background:#07080ef7}
+#notice{display:flex;align-items:center;justify-content:center;gap:14px;padding:7px 10px;font-size:15px;letter-spacing:.07em;color:#fff;background:#77182a;border-block:1px solid #ce4259}
+#notice:before,#notice:after{content:"";width:42px;height:12px;background:repeating-linear-gradient(-60deg,transparent 0 4px,#ff889680 4px 7px)}
+#notice a{color:white;text-decoration:underline;font-size:13px}
+.inner main:has(#demo-clock){margin:30px auto 56px}
+.inner main:has(#demo-clock) aside{background:transparent;color:#e0cfd3;border-color:#ff4659;margin:18px 0 26px;padding:0 16px;font-size:14px;line-height:1.7}
+.invoice-card h1{font-weight:650;margin-bottom:14px}
+#demo-clock{--hot:#ff384b;position:relative;isolation:isolate;overflow:hidden;margin:26px 0 38px;padding:24px clamp(18px,4vw,42px) 30px;background:radial-gradient(ellipse at 50% 110%,#a0062550,transparent 76%),#13080e;border:1px solid #962432;box-shadow:0 0 52px #ed113313,inset 0 0 34px #fa194315}
+#demo-clock:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(0deg,#fc213109 0 1px,transparent 1px 4px)}
+#demo-clock:after{content:"";pointer-events:none;position:absolute;inset:0;box-shadow:inset 0 0 44px #ff15351e;border-block:2px solid var(--hot);opacity:.42}
+#timer-label{display:flex;align-items:center;justify-content:space-between;color:#ffccd1;letter-spacing:.1em;font-size:14px;font-weight:600}
+#countdown{font:600 clamp(38px,12vw,102px)/1.1 "Bahnschrift",Consolas,monospace;display:flex;align-items:center;justify-content:center;letter-spacing:.02em;color:#ff6876;margin:18px 0;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 0 26px #f00a394d}
+#countdown span{display:inline-block;width:2ch;text-align:center;color:#fff3f4}
+#countdown #seconds{color:#ff4b59;text-shadow:0 0 25px #ff243c87}
+.progress-bar-container{height:14px;background:#380e19;position:relative;overflow:hidden}
+#progress-bar{background:linear-gradient(90deg,#e01847,#ff3b41 75%,#ff9e80);position:relative;overflow:hidden}
+#progress-bar:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-55deg,transparent 0 10px,#37051451 10px 14px)}
+#progress-bar:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 38%,#fff9 50%,transparent 62%);transform:translateX(-100%)}
+#clock-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:#edbac3;letter-spacing:.06em}
+#calm{font:inherit;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding-inline:5px;margin:-7px -4px -10px 0}
+#calm:hover{color:white}
+#demo-clock.done{filter:saturate(.2)}
+@keyframes pulseEdge{0%{opacity:.97}55%,100%{opacity:.27}}
+@keyframes scan{to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:no-preference){
+ #demo-clock:not(.done,.calm):after{animation:pulseEdge 1s ease-out infinite}
+ #demo-clock:not(.done,.calm) #progress-bar:after{animation:scan 2.4s linear infinite}
+}
+@media(prefers-reduced-motion:reduce){#calm{display:none}}
+@media(max-width:600px){
+ #notice{font-size:13px;gap:7px;letter-spacing:0}
+ #notice:before,#notice:after{width:16px}
+ .inner main:has(#demo-clock){margin-top:14px}
+ .inner main:has(#demo-clock) aside{padding:0 10px;line-height:1.55;margin:14px 0 22px;font-size:13px}
+ #demo-clock{padding:14px 16px 17px;margin:18px 0 22px}
+ #timer-label{font-size:13px}
+ #countdown{font-size:13vw;margin:12px 0 16px}
+ .invoice-card h1{letter-spacing:0}
+ .progress-bar-container{height:11px}
+}
+#demo-clock.calm #progress-bar,#demo-clock.done #progress-bar{transition:none}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: var(--font-body);
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      line-height: 1.6;
-      padding-top: var(--header-height);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    .container {
-      max-width: 1120px;
-      margin-left: auto;
-      margin-right: auto;
-      padding-left: 20px;
-      padding-right: 20px;
-    }
-
-    h1, h2, h3 {
-      font-family: var(--font-heading);
-      color: var(--primary-color);
-      text-shadow: 0 0 5px var(--primary-color);
-    }
-
-    a {
-      color: var(--secondary-color);
-      text-decoration: none;
-      transition: color 0.3s;
-    }
-
-    a:hover {
-      color: var(--primary-color);
-    }
-
-    .header {
-      background-color: rgba(10, 10, 26, 0.8);
-      backdrop-filter: blur(10px);
-      padding-top: 16px;
-      padding-bottom: 16px;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 100;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .header .container-nav {
-      max-width: 1120px;
-      margin-left: auto;
-      margin-right: auto;
-      padding-left: 20px;
-      padding-right: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-size: 28.8px;
-      font-weight: 700;
-      flex: 0 0 auto;
-    }
-
-    .logo a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .nav ul {
-      list-style: none;
-      display: flex;
-    }
-
-    .nav ul li {
-      margin-left: 25px;
-    }
-
-    .nav a {
-      color: var(--text-color);
-      font-weight: 700;
-      padding-top: 5px;
-      padding-bottom: 5px;
-      padding-left: 10px;
-      padding-right: 10px;
-      border-radius: 5px;
-      outline: none;
-    }
-
-    .nav a:hover {
-      background-color: var(--primary-color);
-      color: var(--bg-color);
-      text-shadow: none;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-left: auto;
-    }
-
-    .nav-toggle {
-      display: none;
-      width: 44px;
-      height: 44px;
-      border-radius: 8px;
-      background: transparent;
-      border: 1px solid var(--border-color);
-      color: var(--text-color);
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      margin-left: 12px;
-      outline: none;
-    }
-
-    .invoice-card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-color);
-      padding-top: 40px;
-      padding-bottom: 40px;
-      padding-left: 40px;
-      padding-right: 40px;
-      border-radius: 10px;
-      text-align: center;
-      box-shadow: 0 0 30px rgba(255,0,255,0.12);
-      margin-top: 40px;
-      margin-left: 0;
-      margin-right: 0;
-    }
-
-    .invoice-card h1 {
-      font-size: 2.2rem;
-      color: var(--primary-color);
-      margin-bottom: 16px;
-    }
-
-    .invoice-text {
-      font-size: 1.1rem;
-      margin-bottom: 16px;
-      color: var(--text-color);
-      display: inline;
-    }
-
-    .invoice-text .line {
-      display: inline;
-    }
-
-    .invoice-text .highlight {
-      color: var(--danger-color);
-      font-weight: 700;
-      text-shadow: 0 0 8px var(--danger-color);
-      font-size: 1.2em;
-    }
-
-    #countdown {
-      font-family: var(--font-heading);
-      font-size: 3.5rem;
-      color: var(--danger-color);
-      text-shadow: 0 0 10px var(--danger-color);
-      margin-top: 24px;
-      margin-bottom: 24px;
-      letter-spacing: 5px;
-    }
-
-    .progress-bar-container {
-      width: 100%;
-      height: 25px;
-      background-color: #0a0a1a;
-      border: 1px solid var(--border-color);
-      border-radius: 15px;
-      overflow: hidden;
-      margin-top: 32px;
-      margin-bottom: 32px;
-    }
-
-    #progress-bar {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, var(--danger-color) 0%, var(--secondary-color) 100%);
-      border-radius: 15px;
-      transition: width 1s linear;
-    }
-
-    .bank-info {
-      background-color: #0a0a1a;
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding-top: 16px;
-      padding-bottom: 16px;
-      padding-left: 16px;
-      padding-right: 16px;
-      margin-top: 40px;
-      text-align: left;
-      margin-left: 0;
-      margin-right: 0;
-    }
-
-    .bank-info h2 {
-      text-align: center;
-      margin-bottom: 16px;
-      color: var(--secondary-color);
-    }
-
-    .info-row {
-      display: flex;
-      align-items: center;
-      padding-top: 14px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-color);
-      gap: 18px;
-    }
-
-    .info-row:last-child {
-      border-bottom: none;
-    }
-
-    .info-row .label {
-      font-weight: 700;
-      color: var(--text-color);
-      opacity: 0.9;
-      white-space: nowrap;
-    }
-
-    .info-row .value {
-      font-weight: 700;
-      color: var(--primary-color);
-      margin-left: auto;
-    }
-
-    .info-row .value .code {
-      display: block;
-      font-weight: 700;
-      color: var(--text-color);
-      opacity: 0.85;
-      font-size: 0.95rem;
-      margin-top: 4px;
-    }
-
-    .contact-link {
-      margin-top: 24px;
-      font-size: 1.2rem;
-    }
-
-    .contact-link a {
-      display: inline-block;
-      padding-top: 12px;
-      padding-bottom: 12px;
-      padding-left: 22px;
-      padding-right: 22px;
-      border-radius: 999px;  
-      font-weight: 700;  
-      font-family: var(--font-heading);
-      background-color: var(--primary-color);
-      color: var(--bg-color);
-      border: 2px solid var(--primary-color); 
-      text-decoration: none; 
-      transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease; 
-      box-shadow: 0 6px 22px rgba(0,255,255,0.03); 
-      backdrop-filter: blur(2px); 
-      line-height: 1; 
-      vertical-align: middle; 
-      outline: none;
-    }
-
-    .contact-link a:hover {
-      background-color: transparent;
-      color: var(--primary-color);
-      transform: translateY(-4px);
-      box-shadow: 0 18px 60px rgba(0,255,255,0.08);
-    }
-
-    .contact-link a:active {
-      transform: scale(.98);
-    }
-
-    .contact-link a:focus-visible {
-      outline: 2px dashed var(--primary-color);
-      outline-offset: 3px;
-    }
-
-    .footer {
-      background-color: var(--bg-color);
-      text-align: center;
-      padding-top: 32px;
-      padding-bottom: 32px;
-      margin-top: 80px;
-      border-top: 1px solid var(--border-color);
-      font-size: 0.9rem;
-    }
-
-    /* スマホ */
-    @media (max-width: 900px) {
-      .nav ul {
-        display: none;
-        flex-direction: column;
-        background: rgba(10, 10, 26, 0.96);
-        position: fixed;
-        top: var(--header-height);
-        right: 12px;
-        padding-top: 12px;
-        padding-bottom: 12px;
-        padding-left: 12px;
-        padding-right: 12px;
-        border-radius: 10px;
-        border: 1px solid var(--border-color);
-        min-width: 180px;
-      }
-
-      .nav.open ul {
-        display: flex;
-      }
-
-      .nav-toggle {
-        display: flex;
-      }
-
-      .logo {
-        margin-right: 12px;
-        font-size: 1.3rem;
-      }
-
-      .invoice-card {
-        margin-top: 20px;
-        padding-top: 24px;
-        padding-bottom: 24px;
-        padding-left: 24px;
-        padding-right: 24px;
-      }
-
-      .invoice-text {
-        text-align: center;
-      }
-      .invoice-text .line2 {
-        display: block;
-      }
-      .invoice-text .line4 {
-        display: block;
-      }
-
-      #countdown {
-        font-size: 2.4rem;
-        letter-spacing: 3px;
-      }
-
-      .info-row {
-        gap: 12px;
-        padding-top: 12px;
-        padding-bottom: 12px;
-      }
-
-      .info-row .value {
-        margin-left: auto;
-      }
-    }
-
-    /* PC */
-    @media (min-width: 901px) {
-      .invoice-card {
-        max-width: 700px;
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .bank-info {
-        max-width: 490px;
-        margin-left: auto;
-        margin-right: auto;
-        padding-top: 12px;
-        padding-bottom: 12px;
-        padding-left: 12px;
-        padding-right: 12px;
-        border-radius: 8px;
-        box-shadow: none;
-      }
-
-      .bank-info .info-row {
-        display: grid;
-        grid-template-columns: auto auto;
-        justify-content: center;
-        column-gap: 12px;
-        row-gap: 8px;
-        align-items: center;
-        padding-top: 10px;
-        padding-bottom: 10px;
-      }
-
-      .bank-info .info-row .label {
-        justify-self: end;
-        min-width: 240px;
-        white-space: normal;
-      }
-
-      .bank-info .info-row .value {
-        justify-self: start;
-        margin-left: 0;
-      }
-
-      .bank-info .info-row .value .code {
-        margin-top: 2px;
-      }
-
-      .invoice-text .line3 {
-        display: block;
-        margin-top: 6px;
-      }
-    }
-
-    @media (max-width: 420px) {
-      :root {
-        --header-height: 64px;
-      }
-
-      body {
-        padding-top: 64px;
-      }
-
-      .logo {
-        font-size: 1.3rem;
-      }
-
-      .invoice-card h1 {
-        font-size: 1.6rem;
-      }
-
-      #countdown {
-        font-size: 2rem;
-      }
-    }
-
-    .no-outline, .nav a, .nav-toggle, .btn, .btn-primary, .language-box .close-button {
-      outline: none;
-      font-size: 1.1rem;
-    }
-
-    .nav a:focus-visible, .nav-toggle:focus-visible, button:focus-visible {
-      outline: 2px dashed var(--primary-color);
-      outline-offset: 3px;
-    }
-
-    img, iframe {
-      -webkit-user-drag: none;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-  </style>
-</head>
-<body>
-  <header class="header" role="banner">
-    <div class="container-nav">
-      <h1 class="logo">
-        <a href="index.html">C言語教</a>
-      </h1>
-      <nav class="nav" role="navigation" aria-label="メインナビ">
-        <button class="nav-toggle" aria-expanded="false" aria-label="メニュー">☰</button>
-        <ul>
-          <li>
-            <a href="index.html">ホーム</a>
-          </li>
-          <li>
-            <a href="terms.html">利用規約</a>
-          </li>
-          <li>
-            <a href="aboutus.html">歴史</a>
-          </li>
-          <li>
-            <a href="https://forms.gle/iMDVeavEbXYpAwhn8">お問い合わせ</a>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-  <main class="container">
+#demo-clock.calm{border-color:#383243;box-shadow:none;background:#0e0e19}
+#demo-clock.calm:after,#demo-clock.calm:before,#demo-clock.calm #progress-bar:before,#demo-clock.calm #progress-bar:after{display:none}
+#demo-clock.calm #progress-bar{background:linear-gradient(90deg,#ff375e,#f355da);border-radius:20px;transition:none}
+#demo-clock.calm .progress-bar-container{border-radius:20px;background:#242336}
+#demo-clock.calm #countdown,#demo-clock.calm #countdown span,#demo-clock.calm #countdown #seconds{color:#ff6686;text-shadow:0 0 22px #fa204245}
+#demo-clock.calm.done{filter:none}
+@media(prefers-reduced-motion:reduce){
+#demo-clock{border-color:#383243;box-shadow:none;background:#0e0e19}
+#demo-clock:after,#demo-clock:before,#progress-bar:before,#progress-bar:after{display:none}
+#progress-bar{background:linear-gradient(90deg,#ff375e,#f355da);border-radius:20px;transition:none}
+.progress-bar-container{border-radius:20px;background:#242336}
+#countdown,#countdown span,#countdown #seconds{color:#ff6686;text-shadow:0 0 22px #fa204245}
+#demo-clock.done{filter:none}
+}</style><script defer src="assets/e6f4a05e8920.js"></script></head>
+<body><header><div class="wrap bar"><a class="brand" href="index.html"><img src="favicon-96x96.png" alt="">C言語教</a><nav id="nav"><a href="index.html" >ホーム</a><a href="aboutus.html" >歴史</a><a href="notification.html" >お知らせ</a><a href="terms.html" >利用規約</a><a href="shop.html">ショップ</a><a href="inquiry.html" >お問い合わせ</a></nav><div class="lang"><a lang="ja" href="index.html" aria-current="true" aria-label="日本語"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 12h18"/></svg>日本語</a><a lang="en" href="en-US/index.html"  aria-label="English"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 12h18"/></svg>EN</a></div><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="メニュー">☰</button></div><div id="notice"><strong>架空請求デモ ／ 入金不要</strong><a href="index.html">デモを終了</a></div></header>
+<div class="wrap inner"><main><aside>本ページの内容は完全に架空のものであるため、実際に入金する必要は一切なく、ワンクリック詐欺を防止するためのデモサイトです。C言語教が、このページ(もしくは関連のもの)で記載された行為を支持、許容、奨励するものでは一切ございません。</aside>
     <div class="invoice-card">
       <h1>ご登録が正常に完了しました。</h1>
       <p class="invoice-text" aria-live="polite">
@@ -519,16 +76,53 @@
         <span class="line line4">
           <span class="highlight">法的措置</span>をとらせていただく場合が御座います。</span>
       </p>
-      <div id="countdown">
-        <span id="hours">24</span>:
-        <span id="minutes">00</span>:
-        <span id="seconds">00</span>
-      </div>
-      <div class="progress-bar-container">
-        <div id="progress-bar">
-        </div>
-      </div>
-      <div class="bank-info">
+      <section id="demo-clock" aria-labelledby="timer-label" hidden>
+  <div id="timer-label">残り時間</div>
+  <div id="countdown" role="timer" aria-labelledby="timer-label"><span id="hours">24</span>:<span id="minutes">00</span>:<span id="seconds">00</span></div>
+  <div class="progress-bar-container"><div id="progress-bar" role="progressbar" aria-labelledby="timer-label" aria-valuemin="0" aria-valuemax="86400" aria-valuenow="86400"></div></div>
+<div id="clock-foot"><span id="status">架空請求デモ・入金不要</span><button id="calm" type="button">演出を止める</button></div></section>
+<script>
+(()=>{
+ const total=86400, end=Date.now()+total*1000
+ const section=document.getElementById('demo-clock'), bar=document.getElementById('progress-bar')
+ const parts=['hours','minutes','seconds'].map(id=>document.getElementById(id))
+ const calm=document.getElementById('calm')
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let previous, effect
+ calm.onclick=()=>{
+  const off=section.classList.toggle('calm')
+  calm.textContent=off?'演出を再開':'演出を止める'
+  effect?.cancel()
+ }
+ let tick
+ function render(){
+  clearTimeout(tick)
+  const ms=Math.max(0,Math.min(total*1000,end-Date.now()))
+  const left=Math.ceil(ms/1000)
+  const values=[Math.floor(left/3600),Math.floor(left/60)%60,left%60]
+  parts.forEach((part,i)=>part.textContent=String(values[i]).padStart(2,'0'))
+  if(previous!==undefined&&previous!==left&&left>0&&!document.hidden&&!reduced.matches&&!section.classList.contains('calm')){
+   effect?.cancel()
+   effect=parts[2].animate([{transform:'translateY(-.055em) scale(1.055)',color:'#ffced0'},{transform:'none',color:'#ff4b59'}],{duration:310,easing:'ease-out'})
+  }
+  previous=left
+  if(!left){
+   section.classList.add('done')
+   document.getElementById('status').textContent='デモ終了・入金不要'
+   calm.hidden=true
+  }
+  bar.style.width=(100*left/total)+'%'
+  bar.setAttribute('aria-valuenow',left)
+  bar.setAttribute('aria-valuetext',values[0]+'時間'+values[1]+'分'+values[2]+'秒')
+  section.hidden=false
+  if(left>0&&!document.hidden)tick=setTimeout(render,ms-(left-1)*1000)
+ }
+ document.addEventListener('visibilitychange',render)
+ window.addEventListener('pageshow',render)
+ render()
+})()
+</script>
+<div class="bank-info">
         <h2>口座情報</h2>
         <div class="info-row">
           <span class="label">銀行名
@@ -558,97 +152,9 @@
         </div>
       </div>
       <p class="contact-link">ご不明な点は
-        <a href="https://forms.gle/iMDVeavEbXYpAwhn8" class="btn btn-primary" role="button">こちら</a>までお問い合わせください。</p>
+        <a href="inquiry.html" class="btn btn-primary" role="button">こちら</a>までお問い合わせください。</p>
         <p style="color: #fff; font-size: 0.85rem; margin-top: 8px;">
   ※本ページの内容は完全に架空のものであり、ワンクリック詐欺を防止するためのものです。実際にご入金の必要は一切ございません。
 </p>
     </div>
-  </main>
-  <footer class="footer">
-    <p>Copyright © B.C 114514 Cgengokyo Inc. All Rights Reserved.</p>
-  </footer>
-  <script>
-  try {
-      window.addEventListener('touchmove', function(){}, {passive: true});
-      window.addEventListener('wheel', function(){}, {passive: true});
-      window.addEventListener('touchstart', function(){}, {passive: true});
-    } catch(e){}
-
-    (function detectIPad(){
-      var ua = navigator.userAgent || navigator.vendor || window.opera;
-      var isIPadUA = /\b(iPad)\b/.test(ua);
-      var isIOS13iPad = (navigator.platform === 'MacIntel' && navigator.maxTouchPoints && navigator.maxTouchPoints > 1);
-      if(isIPadUA || isIOS13iPad) document.documentElement.classList.add('is-ipad');
-    })();
-
-    window.alert("本ページの内容は完全に架空のものであるため、実際に入金する必要は一切なく、ワンクリック詐欺を防止するためのデモサイトです。\nC言語教が、このページ(もしくは関連のもの)で記載された行為を\n支持、許容、奨励するものでは一切ございません。");
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const hoursEl = document.getElementById('hours');
-      const minutesEl = document.getElementById('minutes');
-      const secondsEl = document.getElementById('seconds');
-      const progressBar = document.getElementById('progress-bar');
-      const totalSeconds = 24 * 60 * 60;
-      let secondsLeft = totalSeconds;
-      function updateTimer() {
-        if (secondsLeft < 0) {
-          clearInterval(timerInterval);
-          hoursEl.textContent = '00';
-          minutesEl.textContent = '00';
-          secondsEl.textContent = '00';
-          progressBar.style.width = '0%';
-          return;
-        }
-        const h = Math.floor(secondsLeft / 3600);
-        const m = Math.floor((secondsLeft % 3600) / 60);
-        const s = secondsLeft % 60;
-        hoursEl.textContent = h.toString().padStart(2,'0');
-        minutesEl.textContent = m.toString().padStart(2,'0');
-        secondsEl.textContent = s.toString().padStart(2,'0');
-        const progressPercent = (secondsLeft / totalSeconds) * 100;
-        progressBar.style.width = progressPercent + '%';
-        secondsLeft--;
-      }
-      updateTimer();
-      const timerInterval = setInterval(updateTimer, 1000);
-
-      const nav = document.querySelector('.nav');
-      const toggle = document.querySelector('.nav-toggle');
-      if(toggle){
-        toggle.addEventListener('click', function(){
-          const isOpen = nav.classList.toggle('open');
-          toggle.setAttribute('aria-expanded', isOpen ? "true" : "false");
-        });
-      }
-
-      document.addEventListener('click', (e) => {
-        if(window.innerWidth <= 900){
-          const isInside = e.target.closest('.nav') || e.target.closest('.nav-toggle');
-          if(!isInside && nav.classList.contains('open')){
-            nav.classList.remove('open');
-            if(toggle) toggle.setAttribute('aria-expanded','false');
-          }
-        }
-      }, {passive:true});
-
-      document.addEventListener('contextmenu', function(e){
-        const t = e.target;
-        if(!t) return;
-        const tag = (t.tagName || '').toLowerCase();
-        if(tag === 'img' || tag === 'iframe') e.preventDefault();
-      });
-
-      document.addEventListener('dragstart', function(e){
-        const t = e.target;
-        if(!t) return;
-        if((t.tagName || '').toLowerCase() === 'img') e.preventDefault();
-      });
-    });
-
-    console.log("%cWelcome to our F**kin' Site!", "color: #00ffff; font-size: 1.6rem; font-weight:bold; font-family: 'Orbitron', sans-serif; text-shadow:0 0 10px #00ffff;");
-    console.log("%cいつでも入信お待ちしております。今なら入会金・年会費が￥114514!", "color:#f0f; font-weight:bold; font-size:1rem");
-  </script>
-</body>
-</html>
-
-
+  </main><footer><div><a href="index.html">ホーム</a><a href="shop.html">ショップ</a><a href="terms.html">利用規約</a></div>Copyright © B.C 114514 Cgengokyo Inc. All Rights Reserved.</footer></div></body></html>
