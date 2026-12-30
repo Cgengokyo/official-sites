@@ -35,20 +35,13 @@ const manifest={
   "invoice.html": "88ba032a6f257416aab237469700174f9cbdac9fa06e81505f70394b6807b376",
   "notification.html": "709a0ea52b468871bc86c1b1c6b3273af36890c19e741b03d44063e4ac1e8cd4",
   "offline.html": "81a31fa54b74866f2ccdab54368df295e27e02aec2aa2f0da7d263cccb022971",
-  "payment.html": "27942c088a3a1a7bb35184d381aacc093817da10ca8e8b808e88d827904e1f32",
-  "shop.html": "93485b93f609bb12f3158d55601403fc051ffd6384a491022582fb7d22013d06",
+  "payment.html": "f7aa1503e9db43c3f9a55e9fa656efbd2a8a46016870013e59c577dee391f75b",
+  "shop.html": "bf83299c5d9c4b57efeaa245cf3cf0244cbac69c16922b8392de9dc904f4038f",
   "terms.html": "a00123f0bea27a14332e5b4456f017ab7739ea08a6a7249a900f9aebfd816861",
   "web-app-manifest-192x192.png": "f674aa7c90e6dc3e147d47a7289d17dcf2a3837dcf3328a264ff954d7f152c3f",
   "web-app-manifest-512x512.png": "c499f7cd1d0a8f0141387e178921042f6eeffb9d7a2740e0e2f0a983f9fd48a1",
   "assets/a95e2ed4d72e.js": "a95e2ed4d72edbca5442ad360ded2b34a759487066a99b159ba92c9d2f3d7f6c",
   "assets/46ac88697a5d.webp": "46ac88697a5df208788319a8fd08affdd11477b61e786fd9eeee7608d1f137fd",
-  "assets/01_Bible-672fe46b7b0a.glb": "672fe46b7b0a4794c31d29f203f95ff4765df9f43fbcb86292a56a8a1ea358cc",
-  "assets/02_Shishin-e18b15be65b0.glb": "e18b15be65b0df59cf93097038ff9c71928a0473ba389e63f48668a3daffcfcb",
-  "assets/03_Bering-55f0415d3202.glb": "55f0415d32021c65d2c6408d553e7cc7f345aeddbc26f4dd35ec52392eef5ffc",
-  "assets/04_NULL-3f40452a97b9.glb": "3f40452a97b90468e66d0c21a73e45cd75e869a53c1bcebd730f080eeee7db5a",
-  "assets/05_Loop-4785384c6605.glb": "4785384c6605ce7e04aead44ab4a3219db659c059c927858c35dd2333ccf83a5",
-  "assets/06_SIGSEGV-256b465ad2c2.glb": "256b465ad2c28d3d77ddc8eb879c96c979f4978300fc4ca8a75249f8df623701",
-  "assets/03_Bering-725c0dbb04e8.glb": "725c0dbb04e83016406d65e945207c82ecd25d8ba520ac5c4a28cf014d8c179e",
   "assets/front-01_Bible-eefd57e30b06.webp": "eefd57e30b06c2ba28e247270ab4d29e902db531cac2d34ab56ac9dda2983df9",
   "assets/front-02_Shishin-36ab74d46fa7.webp": "36ab74d46fa7086ffa43638e9b4f259c9ba8fd550f25596b6a67ee64487dc5de",
   "assets/front-03_Bering-7999d7af978a.webp": "7999d7af978abd047233247f8b6da15c04633c943a74f746c63be814e3b983e6",
@@ -56,9 +49,18 @@ const manifest={
   "assets/front-05_Loop-d31ab6c97bf5.webp": "d31ab6c97bf525103f618b124518edcd01be4f0924329da80dc0710d641892c6",
   "assets/front-06_SIGSEGV-4045c1a512b8.webp": "4045c1a512b897b13360d74401b267dcabf868034d8b198235f81e980c42870f",
   "assets/175a9d685928.js": "175a9d6859287571e1a5986e824449494f0e3d656a668ea4bb8cb6e051809cda",
-  "assets/1afa3762095c.css": "1afa3762095c4e7c94105b98702abee943e05c51289d1c895ca1d7dcb5a384cf"
+  "assets/1afa3762095c.css": "1afa3762095c4e7c94105b98702abee943e05c51289d1c895ca1d7dcb5a384cf",
+  "assets/01_Bible-672fe46b7b0a.glb": "672fe46b7b0a4794c31d29f203f95ff4765df9f43fbcb86292a56a8a1ea358cc",
+  "assets/02_Shishin-e18b15be65b0.glb": "e18b15be65b0df59cf93097038ff9c71928a0473ba389e63f48668a3daffcfcb",
+  "assets/03_Bering-55f0415d3202.glb": "55f0415d32021c65d2c6408d553e7cc7f345aeddbc26f4dd35ec52392eef5ffc",
+  "assets/04_NULL-3f40452a97b9.glb": "3f40452a97b90468e66d0c21a73e45cd75e869a53c1bcebd730f080eeee7db5a",
+  "assets/05_Loop-4785384c6605.glb": "4785384c6605ce7e04aead44ab4a3219db659c059c927858c35dd2333ccf83a5",
+  "assets/06_SIGSEGV-256b465ad2c2.glb": "256b465ad2c28d3d77ddc8eb879c96c979f4978300fc4ca8a75249f8df623701",
+  "assets/03_Bering-725c0dbb04e8.glb": "725c0dbb04e83016406d65e945207c82ecd25d8ba520ac5c4a28cf014d8c179e",
+  "assets/f59343976878.js": "f59343976878a16366536d2fe1e13ffa9f2f11ca228eb322b64068071c55de7b",
+  "assets/6c80032b4b53.css": "6c80032b4b53079938484c589f03f4f440959ec5a4be875e788e0d966654f714"
 }
-const prefix='cgengokyo:/official-sites/:', version=prefix+'fde46ad1e76d1def'
+const prefix='cgengokyo:/official-sites/:', version=prefix+'f7985f97e79069cc'
 const scope=self.registration.scope
 const url=file=>new URL(file,scope).href
 async function matches(response,file){
