@@ -1,0 +1,163 @@
+body:has(.store){background:radial-gradient(ellipse at 22% 34%,#161526,transparent 55%),#050609}
+.store{max-width:1280px;margin:auto;padding:32px 0 95px}
+.shopbar,.cartbar,.row,#line,#bag,#imageview,.step,.primary{display:flex;align-items:center;justify-content:space-between}
+.shopbar{margin-bottom:25px;border-bottom:1px solid #2e2f37;padding-bottom:18px}
+.shopbar h1{font-size:21px;font-weight:500}
+#bag{gap:10px;font-size:14px;min-height:44px}
+#badge{background:#ffb875;color:#171008;min-width:24px;border-radius:15px;font:600 14px/24px Bahnschrift,sans-serif}
+.product{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:7%}
+.studio{display:grid;place-items:center;position:relative;background:radial-gradient(ellipse at 67% 30%,#80512c77,transparent 49%),radial-gradient(ellipse at 18% 75%,#09557966,transparent 50%),#10121a;min-height:400px;aspect-ratio:1.05;width:100%;isolation:isolate;perspective:1100px;overflow:hidden}
+.studio:before{content:"";background:#000c;position:absolute;width:62%;height:6%;bottom:14%;filter:blur(15px);transform:rotate(-6deg);border-radius:100%}
+.book{width:44%;aspect-ratio:.72;position:relative;transform-style:preserve-3d;transform:translateY(-4%) rotateZ(-8deg) rotateX(var(--tilt,5deg)) rotateY(var(--yaw,20deg));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.cover,.paper,.spine{position:absolute;inset:0;background:#000}
+.cover{display:grid;align-items:center;box-shadow:inset 1px 1px 1px #eee7,inset -1px -1px #7776,0 2px 1px #000;border-radius:2px 5px 5px 2px}
+.cover:before,.cover:after{content:"";position:absolute;inset:4% 5% 4% 9%;border:1px solid #e4ac5d77}
+.cover:after{inset:0;border:none;background:linear-gradient(90deg,#b9e6ff33,transparent 4%,#000 5%,#afddff13 6%,transparent 12%,#fff0 65%,#ffe6bf0d)}
+.cover img{width:85%;margin-left:9.5%}
+.spine{width:13%;left:-13%;transform-origin:right;transform:rotateY(-90deg);background:linear-gradient(90deg,#090a0e,#18222b,#080a0c);writing-mode:vertical-rl;text-align:center;line-height:1;display:grid;place-items:center;letter-spacing:.15em;color:#e1bf89;font:clamp(10px,1vw,17px) 'Yu Mincho',serif}
+.paper{width:12%;left:100%;transform-origin:left;transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#b6a88b,#e4dac8 2px)}
+#imageview{position:absolute;bottom:3%;gap:8px;min-height:44px;font-size:13px;color:#eae6dc}
+.edition{font:12px Bahnschrift,sans-serif;letter-spacing:.18em;color:#ffc487}
+.buy h2{font:500 clamp(34px,4vw,58px)/1.3 "Yu Mincho",serif;margin:14px 0}
+.buy .sub,.store .sub,.store .notice,#note{font-size:14px;color:#bdc1cc}
+.row{border-top:1px solid #34353e;margin:32px 0 20px;padding-top:18px;font-size:14px}
+.step{border:1px solid #4b4e58}
+.store button{min-height:44px}
+.store .step button,.store .close{position:static;width:46px;font-size:20px;margin:0}
+.step output{color:white;width:36px;text-align:center;font-size:17px}
+.store button:disabled{opacity:.35;cursor:default}
+.store .primary{font-weight:650;width:100%;border-radius:2px;font-size:16px;background:#ffba7a;color:#110f0e;min-height:56px;padding:0 24px;margin:14px 0}
+.store .primary:hover{background:#ffd4a9}
+.primary span{font-size:22px}
+.store [hidden]{display:none!important}
+.store dialog{background:#0b0e15;padding:22px;border:1px solid #353a45}
+.store dialog::backdrop{background:#020306ba;backdrop-filter:blur(6px)}
+#cart{width:min(460px,100vw);height:100dvh;max-height:none;inset:0 0 0 auto;margin:0;padding:30px}
+.cartbar h2{margin:0;font-size:23px}
+#cartTitle:focus{outline:none}
+#line{margin-top:26px;gap:16px}
+#line img{width:26%}
+#line strong{margin-left:auto;white-space:nowrap}
+#original{width:min(90vw,1040px);padding:0}
+#original .close{margin-left:auto}
+#original img{width:100%}
+#back,#remove{font-size:14px;width:auto;margin:auto;text-decoration:underline;text-underline-offset:5px}
+#remove{margin:0}
+@media(max-width:830px){.product{display:block}.studio{aspect-ratio:1.25;min-height:0}.book{width:37%}.buy{margin:30px auto 0}.store{padding-top:14px}.shopbar{margin-bottom:14px;padding-bottom:8px}.row{margin-top:18px}#imageview{bottom:0;font-size:12px}#cart{padding:18px}.buy h2{margin:8px 0}}
+@media(prefers-reduced-motion:no-preference){#cart[open]{animation:enter .34s ease-out}@keyframes enter{from{transform:translateX(100%)}to{transform:none}}}
+.store dialog button{position:static;left:auto}#cart .step button{margin:0}#original .close{margin-left:auto}
+
+#turntable{position:absolute;inset:0 0 48px;display:grid;place-items:center;perspective:1100px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#turntable:focus-visible{outline-offset:-4px}
+#turntable.dragging{cursor:grabbing}
+#turntable .book{width:44%;container-type:inline-size;transform-origin:center center;pointer-events:none;transition:transform .35s ease-out}
+#turntable.dragging .book{transition:none}
+.book img{-webkit-user-drag:none}
+.book>*{backface-visibility:hidden}
+.book .paper{width:13%;background:repeating-linear-gradient(90deg,#cab895 0 1px,#e7deca 1px 2px,#ad9e84 2px 3px)}
+.rear{position:absolute;inset:0;transform:translateZ(-13cqw) rotateY(180deg);background:linear-gradient(104deg,#08090b,#16181b 64%,#070708);border-radius:4px;box-shadow:inset 0 0 1px 1px #52555a}
+.rear:before{content:"";position:absolute;inset:4% 8% 4% 6%;border:1px solid #bc945b73}
+.rear:after{content:"✧";position:absolute;inset:0;display:grid;place-items:center;font-size:10cqw;color:#c8a478}
+.topedge,.bottomedge{position:absolute;left:0;width:100%;height:13cqw;background:repeating-linear-gradient(#cbbc9e 0 1px,#e7deca 1px 2px,#ad9e84 2px 3px)}
+.topedge{bottom:100%;transform-origin:bottom;transform:rotateX(90deg)}
+.bottomedge{top:100%;transform-origin:top;transform:rotateX(-90deg)}
+.viewtools{position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#070b1199;font-size:13px;color:#d9d9df}
+.viewtools #imageview{position:static;gap:5px}
+#turntip{color:#afbdce;font-size:12px}
+.unit{color:#ffbc78;font:500 27px Bahnschrift,'Yu Gothic UI',sans-serif;letter-spacing:.02em}
+#summary,.subtotal{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
+#summary{margin:20px 0;border-block:1px solid #39404d;padding:14px 0}
+#summary output,.subtotal output{color:#ffd3ad;font-size:21px}
+#line strong{font-size:14px}
+@media(max-width:830px){#turntable .book{width:35%}.viewtools{padding:0 3%}.viewtools,.viewtools #imageview{font-size:12px}.unit{font-size:24px}}
+@media(max-width:375px){#turntip{font-size:10px}#imageview svg{display:none}#line{gap:8px}#line strong{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){#turntable .book{transition:none}}
+
+#shelf{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:20px}
+#shelf button{display:flex;align-items:center;justify-content:center;gap:7%;font-size:14px;color:#c9cad1;background:#101218;border-bottom:2px solid transparent;min-height:72px}
+#shelf button:is(:hover,[aria-pressed=true]){color:white;background:radial-gradient(ellipse at 24% 110%,var(--light),#141620 85%);border-color:#ffc088}
+#shelf span{width:48px;height:54px;display:grid;place-items:center}
+#shelf img{width:33px;height:46px;object-fit:contain;background:black;border:1px solid #876337;transform:rotate(-8deg)}
+#shelf svg{width:100%;height:100%}
+.studio{background:radial-gradient(ellipse at 68% 26%,var(--light),transparent 59%),radial-gradient(ellipse at 18% 75%,#09557966,transparent 50%),#10121a}
+#merch{position:absolute;inset:9% 5% 12%;display:grid;place-items:center}
+#merch svg{height:100%;width:100%;min-height:0;filter:drop-shadow(0 18px 18px #0006)}
+#desc{margin-top:16px;line-height:1.8;color:#dedde0;font-size:15px}
+#desc:empty{display:none}
+.buy h2{font-size:clamp(27px,3.25vw,48px);word-break:keep-all;overflow-wrap:anywhere}
+#lines section{display:grid;grid-template-columns:auto max-content;gap:12px 4px;align-items:center;border-top:1px solid #ffffff28;padding:20px 0;font-size:15px}
+#lines small{display:block;color:#b8bac9;font-size:13px}
+#lines strong{text-align:right}
+#lines button[data-op="0"]{justify-self:start;width:auto;margin:0;font-size:13px}
+#lines .step{justify-self:end}
+#cart .step button{width:44px}
+@media(max-width:830px){#shelf{gap:2px;margin-bottom:10px}#shelf button{flex-direction:column;font-size:clamp(10px,2.7vw,13px);padding:2px 0 5px;gap:0}#shelf span{width:39px;height:46px}#shelf img{width:26px;height:36px}.buy{margin-top:20px}.buy h2{font-size:clamp(24px,6.5vw,35px)}.viewtools button{padding:0}}
+
+#display{mask-image:none;z-index:0;width:100%;height:100%;display:block;position:absolute;inset:0}
+#merchFrames{height:100%;aspect-ratio:1}
+#merchFrames,#shelf i{background-repeat:no-repeat;background-size:600% 400%}
+#shelf i{display:block;width:100%;aspect-ratio:1}
+.studio:before{bottom:14%;width:44%;height:4%;filter:blur(10px);transform:none}
+.viewtools{display:grid;grid-template-columns:1fr auto 1fr}
+#resetBook{justify-self:start}#imageview{justify-self:end}
+#turntip{grid-column:2}
+@media(max-width:830px){.studio:before{bottom:22%}}
+
+/* The 3D stage handles free rotation; normal page gestures outside remain native. */
+#turntable{touch-action:none;overflow:hidden}
+#turntable[data-view=sprite]{touch-action:pan-y}
+#turntable #merchFrames{transform-origin:center center;pointer-events:none}
+.zoomtools{position:absolute;z-index:2;top:12px;right:12px;display:flex;align-items:center;gap:0;background:#0a0d16d9;border:1px solid #67748766;border-radius:6px;box-shadow:0 3px 12px #0004}
+.zoomtools button{width:44px;min-height:44px;font-size:22px;font-weight:400;line-height:1;color:#e2edf5}
+.zoomtools button:not(:disabled):hover{background:#8edbff18}
+#zoomPercent{font:500 12px/1 Bahnschrift,sans-serif;color:#c7d7e5;min-width:42px;text-align:center;white-space:nowrap}
+.viewer-help{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mobile-tip{display:none}
+@media(pointer:coarse){.desktop-tip{display:none}.mobile-tip{display:inline}}
+@media(max-width:830px){.desktop-tip{display:none}.mobile-tip{display:inline}.zoomtools{top:7px;right:7px}}
+@media(max-width:375px){#turntip{font-size:10px}.zoomtools button{width:44px}}
+
+#original{width:min(96vw,1080px);height:min(94dvh,1000px);max-height:94dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr);padding:0;overflow:hidden}
+#original:not([open]){display:none}
+.photo-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 3px;gap:8px}
+.photo-header h2{font-size:clamp(14px,3vw,20px);font-weight:500;margin:0;overflow-wrap:anywhere}
+.photo-header .close{flex:0 0 44px}
+.photo-controls{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px 6px;border-bottom:1px solid #353a45}
+.photo-controls button{min-width:44px;min-height:44px;color:#dce5f0;font-size:16px}
+.photo-controls button:not(:disabled):hover{background:#33445566}
+#photoZoomValue{min-width:56px;text-align:center;color:#dce5f0;font:500 13px Bahnschrift,sans-serif}
+#photoViewport{min-height:0;min-width:0;position:relative;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;background:radial-gradient(ellipse at center,#20232d,#0a0c11);outline-offset:-2px}
+.photo-inner{width:max-content;height:max-content;min-width:100%;min-height:100%;display:grid;place-items:center}
+#photoViewport img{display:block;max-width:none;max-height:none;object-fit:contain;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+#photoStatus{padding:16px;margin:auto;text-align:center;color:#c3d1e1;font-size:14px}
+/* Same 3D stage in a top-layer modal. Browser full-screen is not used. */
+#expandViewer{position:absolute;top:12px;left:12px;z-index:2;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;border:1px solid #67748766;border-radius:6px;background:#0a0d16d9;color:#e2edf5;font-size:13px}
+#expandViewer .collapse-icon,#expandViewer .collapse-label{display:none}
+#expandViewer[aria-expanded=true] :is(.expand-icon,.expand-label){display:none}
+#expandViewer[aria-expanded=true] :is(.collapse-icon,.collapse-label){display:inline}
+#viewerDialog{position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;height:100%;height:100dvh;max-height:none;max-width:none;background:#10121a;overflow:hidden}
+#viewerDialog:not([open]){display:none}
+#viewerDialog[open]{display:block}
+#viewerDialog::backdrop{background:#10121a;backdrop-filter:none}
+html.viewer-expanded,html.viewer-expanded body{overflow:hidden}
+.studio-placeholder{width:100%}
+#viewerDialog .studio.is-expanded{width:100%;height:100%;min-height:0;aspect-ratio:auto;position:relative;inset:auto}
+.studio.is-expanded #turntable{inset:0 0 calc(48px + env(safe-area-inset-bottom,0px))}
+.studio.is-expanded .viewtools{padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(3%,env(safe-area-inset-left,0px));padding-right:max(3%,env(safe-area-inset-right,0px))}
+.studio.is-expanded #expandViewer{top:max(12px,env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px))}
+.studio.is-expanded .zoomtools{top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px))}
+.water-tip,.fallback-tip{display:none}
+#turntip[data-water=true] .water-tip{display:inline}
+#turntip[data-water=true] :is(.desktop-tip,.mobile-tip){display:none}
+#turntip[data-fallback=true] :is(.desktop-tip,.mobile-tip,.water-tip){display:none}
+#turntip[data-fallback=true] .fallback-tip{display:inline}
+@media(max-width:830px){#expandViewer{top:7px;left:7px}}
+@media(max-width:375px){#expandViewer{gap:4px;padding:0 9px;font-size:12px}}
+.photo-controls button{margin:0;width:auto;min-width:44px;padding:0 8px;border-radius:4px}
+#photoViewport:focus-visible{outline:2px solid #8bd6e8;outline-offset:-2px}
+/* The site's generic dialog rules target old image dialogs, not this
+   live viewer; explicitly preserve the regular stage toolbar sizing. */
+#viewerDialog .viewtools button{width:auto;min-width:44px;margin:0;font-size:inherit;white-space:nowrap}
+#viewerDialog #expandViewer{width:auto;margin:0;white-space:nowrap}
+#expandViewer svg{flex:none}
+#viewerDialog .zoomtools button{width:44px;min-width:44px;margin:0;font-size:22px}
