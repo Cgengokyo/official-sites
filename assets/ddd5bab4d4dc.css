@@ -1,0 +1,52 @@
+/* A single compact language chooser is available on every page, including
+   static offline/404 pages. Native details/summary remains usable without JS. */
+.lang.lang-picker{position:relative;display:block;flex:none;font:500 13px Bahnschrift,"Segoe UI",sans-serif;letter-spacing:0;padding:0;border:0}
+.lang-picker .locale-menu{position:relative}
+.lang-picker summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 6px;white-space:nowrap;cursor:pointer;color:#dce4f3}
+.lang-picker summary::marker,.lang-picker summary::-webkit-details-marker{display:none}
+.lang-picker summary:focus-visible,.lang-picker a:focus-visible{outline:2px solid #9fe0ee;outline-offset:2px}
+.lang-picker .locale-globe{width:19px;height:19px;flex:none}
+.lang-picker .locale-chevron{width:13px;height:13px;flex:none}
+.lang-picker details[open] .locale-chevron{transform:rotate(180deg)}
+.lang-picker .locale-options{position:absolute;z-index:30;inset-inline-end:0;top:calc(100% + 4px);width:max-content;min-width:168px;max-width:min(85vw,280px);padding:5px;background:#0e1624;border:1px solid #445568;border-radius:10px;box-shadow:0 12px 32px #0009}
+.lang-picker .locale-options a,.lang-picker .locale-options a[aria-current]{display:flex!important;align-items:center;justify-content:space-between;gap:12px;min-height:44px;min-width:44px;white-space:normal;text-align:start;padding:6px 12px;color:#dce4f3;background:none;letter-spacing:0;position:static;font:500 14px/1.35 "Segoe UI","Yu Gothic UI",sans-serif;border-radius:6px}
+.lang-picker a:first-child:after{display:none!important}
+.lang-picker .locale-options a:hover,.lang-picker .locale-options a[aria-current]{background:#294452;color:#e6f8ff}
+.lang-picker .locale-options a .locale-mark{width:16px;text-align:center;color:#a9ecff;visibility:hidden}
+.lang-picker .locale-options a[aria-current] .locale-mark{visibility:visible}
+.lang-picker .locale-options a .locale-name{unicode-bidi:isolate}
+@media(max-width:720px){
+ .lang-picker summary{gap:4px;font-size:12px;padding:0 4px}
+ .lang-picker .locale-globe{width:16px;height:16px}
+ .lang-picker .locale-chevron{width:11px;height:11px}
+}
+@media(max-width:360px){
+ .lang-picker .locale-globe{display:none}
+ .lang-picker summary{gap:3px}
+ html[lang=es] .brand{font-size:13px;line-height:1.15}
+}
+html[lang=es] .brand{font-size:clamp(13px,3.1vw,19px)}
+/* Arabic reads right-to-left. Keep physical media axes and zoom coordinates
+   in the original screen coordinate system, while UI text remains RTL. */
+html[dir=rtl] .brand{margin-right:0;margin-inline-end:auto;letter-spacing:0}
+html[dir=rtl] .intro h1,html[dir=rtl] .intro p,html[dir=rtl] .eyebrow{letter-spacing:0}
+html[dir=rtl] .intro>div,html[dir=rtl] .jump{left:auto;right:6%}
+html[dir=rtl] .intro>div{max-width:88%}
+html[dir=rtl] .jump{right:auto;left:4%}
+html[dir=rtl] .stage,html[dir=rtl] .deck,html[dir=rtl] .thumbs,
+html[dir=rtl] .rail,html[dir=rtl] .controls,html[dir=rtl] .studio,
+html[dir=rtl] #turntable,html[dir=rtl] .zoomtools,html[dir=rtl] .viewtools,
+html[dir=rtl] .photo-controls,html[dir=rtl] #photoViewport{direction:ltr}
+html[dir=rtl] .viewtools button,html[dir=rtl] .rotation-selector,
+html[dir=rtl] #turntip,html[dir=rtl] #expandViewer{unicode-bidi:isolate}
+html[dir=rtl] .store .step,html[dir=rtl] .unit,html[dir=rtl] output{unicode-bidi:isolate}
+html[dir=rtl] .store .step{direction:ltr}
+html[dir=rtl] #cart{inset:0 auto 0 0}
+html[dir=rtl] .inner article:not(:has(.error-404)),html[dir=rtl] .bank-info{border-left-width:0;border-right:2px solid var(--ice)}
+html[dir=rtl] aside{border-left-width:0;border-right:2px solid var(--pink)}
+html[dir=rtl] #countdown,html[dir=rtl] #path-text{direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] .locale-options a .locale-mark{direction:ltr}
+@media(prefers-reduced-motion:no-preference){html[dir=rtl] #cart[open]{animation:cart-enter-rtl .34s ease-out}@keyframes cart-enter-rtl{from{transform:translateX(-100%)}to{transform:none}}}
+@media(max-width:720px){
+ html[dir=rtl] .intro>div{right:5%;left:auto;max-width:80%}
+}
