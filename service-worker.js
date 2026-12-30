@@ -41,13 +41,16 @@ const manifest={
   "invoice.html": "88ba032a6f257416aab237469700174f9cbdac9fa06e81505f70394b6807b376",
   "notification.html": "709a0ea52b468871bc86c1b1c6b3273af36890c19e741b03d44063e4ac1e8cd4",
   "offline.html": "81a31fa54b74866f2ccdab54368df295e27e02aec2aa2f0da7d263cccb022971",
-  "payment.html": "db6fd549e37f48f07ed06bd82e9a6f3424e8fab41409859fc0219aae134d3000",
-  "shop.html": "9bdc79b3aeb0dff3f5406b32744e63bc5f10a029c57a779a670b7075c04aef80",
+  "payment.html": "5cc658a5d0d8c6d4718c46bbdf6cbed30b0ac3c38239d2008bafcd2b26db75e1",
+  "shop.html": "7f0378775e4bd43cde49f3949804d3504aa8c706a19238e52b03392f7bb8861c",
   "terms.html": "a00123f0bea27a14332e5b4456f017ab7739ea08a6a7249a900f9aebfd816861",
   "web-app-manifest-192x192.png": "f674aa7c90e6dc3e147d47a7289d17dcf2a3837dcf3328a264ff954d7f152c3f",
-  "web-app-manifest-512x512.png": "c499f7cd1d0a8f0141387e178921042f6eeffb9d7a2740e0e2f0a983f9fd48a1"
+  "web-app-manifest-512x512.png": "c499f7cd1d0a8f0141387e178921042f6eeffb9d7a2740e0e2f0a983f9fd48a1",
+  "assets/a95e2ed4d72e.js": "a95e2ed4d72edbca5442ad360ded2b34a759487066a99b159ba92c9d2f3d7f6c",
+  "assets/03_Bering-725c0dbb04e8.glb": "725c0dbb04e83016406d65e945207c82ecd25d8ba520ac5c4a28cf014d8c179e",
+  "assets/46ac88697a5d.webp": "46ac88697a5df208788319a8fd08affdd11477b61e786fd9eeee7608d1f137fd"
 }
-const prefix='cgengokyo:/official-sites/:', version=prefix+'1e31fb8572543720'
+const prefix='cgengokyo:/official-sites/:', version=prefix+'c5d113ddbf65d12e'
 const scope=self.registration.scope
 const url=file=>new URL(file,scope).href
 async function matches(response,file){
